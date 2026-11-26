@@ -1,0 +1,50 @@
+{
+  "success": true,
+  "data": {
+    "rules": [
+      {
+        "key": "offer_ttl_hours",
+        "label": "Durée de validité d'une offre",
+        "hint": "Passé ce délai sans réponse, l'offre expire",
+        "value": 48,
+        "unit": "heures"
+      },
+      {
+        "key": "max_negotiation_rounds",
+        "label": "Tours de négociation maximum",
+        "hint": "Propositions et contre-propositions par offre",
+        "value": 6,
+        "unit": "tours"
+      },
+      {
+        "key": "max_parcel_weight_kg",
+        "label": "Poids maximum d'un colis",
+        "hint": "Au-delà, la publication est refusée",
+        "value": 30,
+        "unit": "kg"
+      },
+      {
+        "key": "schedule_window_days",
+        "label": "Génération des trajets récurrents",
+        "hint": "Fenêtre glissante couverte par le cron",
+        "value": 28,
+        "unit": "jours"
+      },
+      {
+        "key": "dispute_window_hours",
+        "label": "Délai d'ouverture d'un litige",
+        "hint": "Après la saisie du code de remise",
+        "value": 72,
+        "unit": "heures"
+      },
+      {
+        "key": "refresh_token_days",
+        "label": "Durée du jeton de rafraîchissement",
+        "hint": "Au-delà, reconnexion obligatoire",
+        "value": 14,
+        "unit": "jours"
+      }
+    ],
+    "phone_required_to_publish": true
+  }
+}

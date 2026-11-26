@@ -1,0 +1,2458 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1001,
+      "firstname": "Sophie",
+      "lastname": "Laurent",
+      "email": "sophie.l@mail.fr",
+      "phone": "+33 6 21 21 40 60",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.9,
+      "rating_count": 58,
+      "deliveries_count": 64,
+      "city": "Paris",
+      "created_at": "2026-03-12T09:14:00Z",
+      "stats": {
+        "rating_avg": 4.9,
+        "rating_count": 58,
+        "deliveries": 64,
+        "listings": 33,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "verified",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10011,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10012,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20481,
+          "route": "Paris → Lyon",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1002,
+            "name": "Karim B.",
+            "rating_avg": 4.8
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20468,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1003,
+            "name": "Thomas N.",
+            "rating_avg": 4.7
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20455,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1004,
+            "name": "Camille R.",
+            "rating_avg": 5.0
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20442,
+          "route": "Lille → Paris",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1005,
+            "name": "Inès D.",
+            "rating_avg": null
+          },
+          "price": 20,
+          "status": "delivered"
+        },
+        {
+          "id": 20429,
+          "route": "Paris → Rennes",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1006,
+            "name": "Julien M.",
+            "rating_avg": 3.1
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20416,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1002,
+      "firstname": "Karim",
+      "lastname": "Benali",
+      "email": "karim.b@mail.fr",
+      "phone": "+33 6 22 22 41 61",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.8,
+      "rating_count": 39,
+      "deliveries_count": 41,
+      "city": "Lyon",
+      "created_at": "2026-04-28T16:02:00Z",
+      "stats": {
+        "rating_avg": 4.8,
+        "rating_count": 39,
+        "deliveries": 41,
+        "listings": 21,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "verified",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10021,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Lyon",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20474,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1003,
+            "name": "Thomas N.",
+            "rating_avg": 4.7
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20461,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1004,
+            "name": "Camille R.",
+            "rating_avg": 5.0
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20448,
+          "route": "Lille → Paris",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1005,
+            "name": "Inès D.",
+            "rating_avg": null
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20435,
+          "route": "Paris → Rennes",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1006,
+            "name": "Julien M.",
+            "rating_avg": 3.1
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20422,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20409,
+          "route": "Paris → Lyon",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1016,
+            "name": "Sarah R.",
+            "rating_avg": null
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1003,
+      "firstname": "Thomas",
+      "lastname": "Nguyen",
+      "email": "thomas.n@mail.fr",
+      "phone": "+33 6 23 23 42 62",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.7,
+      "rating_count": 33,
+      "deliveries_count": 37,
+      "city": "Paris",
+      "created_at": "2026-05-02T08:40:00Z",
+      "stats": {
+        "rating_avg": 4.7,
+        "rating_count": 33,
+        "deliveries": 37,
+        "listings": 19,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "verified",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10031,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10032,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20467,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1004,
+            "name": "Camille R.",
+            "rating_avg": 5.0
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20454,
+          "route": "Lille → Paris",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1005,
+            "name": "Inès D.",
+            "rating_avg": null
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20441,
+          "route": "Paris → Rennes",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1006,
+            "name": "Julien M.",
+            "rating_avg": 3.1
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20428,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 20,
+          "status": "delivered"
+        },
+        {
+          "id": 20415,
+          "route": "Paris → Lyon",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1016,
+            "name": "Sarah R.",
+            "rating_avg": null
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20402,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1009,
+            "name": "Marc F.",
+            "rating_avg": 1.8
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1003,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "firstname": "Camille",
+      "lastname": "Roux",
+      "email": "camille.r@mail.fr",
+      "phone": "+33 6 24 24 43 63",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": false,
+      "rating_avg": 5.0,
+      "rating_count": 5,
+      "deliveries_count": 6,
+      "city": "Paris",
+      "created_at": "2026-06-19T19:21:00Z",
+      "stats": {
+        "rating_avg": 5.0,
+        "rating_count": 5,
+        "deliveries": 6,
+        "listings": 4,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": false,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10041,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20460,
+          "route": "Lille → Paris",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1005,
+            "name": "Inès D.",
+            "rating_avg": null
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20447,
+          "route": "Paris → Rennes",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1006,
+            "name": "Julien M.",
+            "rating_avg": 3.1
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20434,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20421,
+          "route": "Paris → Lyon",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1016,
+            "name": "Sarah R.",
+            "rating_avg": null
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20408,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1009,
+            "name": "Marc F.",
+            "rating_avg": 1.8
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20395,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1010,
+            "name": "Léa G.",
+            "rating_avg": 4.6
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1005,
+      "firstname": "Inès",
+      "lastname": "Dubois",
+      "email": "ines.d@mail.fr",
+      "phone": "+33 6 25 25 44 64",
+      "picture": null,
+      "role": "user",
+      "status": "unverified",
+      "email_verified": false,
+      "phone_verified": false,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Rennes",
+      "created_at": "2026-11-26T10:36:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": false,
+        "phone": false,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10051,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Rennes",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10052,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1006,
+      "firstname": "Julien",
+      "lastname": "Moreau",
+      "email": "julien.m@mail.fr",
+      "phone": "+33 6 26 26 45 65",
+      "picture": null,
+      "role": "user",
+      "status": "suspended",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 3.1,
+      "rating_count": 20,
+      "deliveries_count": 22,
+      "city": "Lille",
+      "created_at": "2026-01-15T12:00:00Z",
+      "stats": {
+        "rating_avg": 3.1,
+        "rating_count": 20,
+        "deliveries": 22,
+        "listings": 12,
+        "disputes": 1
+      },
+      "suspension": {
+        "until": "2026-12-03T00:00:00Z",
+        "reason": "Annulations répétées après acceptation (3 en 10 jours).",
+        "by": "Lucas P.",
+        "created_at": "2026-11-25T17:44:00Z"
+      },
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 2
+      },
+      "sessions": [
+        {
+          "id": 10061,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Lille",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20446,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20433,
+          "route": "Paris → Lyon",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1016,
+            "name": "Sarah R.",
+            "rating_avg": null
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20420,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1009,
+            "name": "Marc F.",
+            "rating_avg": 1.8
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20407,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1010,
+            "name": "Léa G.",
+            "rating_avg": 4.6
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20394,
+          "route": "Lille → Paris",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1011,
+            "name": "Hugo T.",
+            "rating_avg": 4.5
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20381,
+          "route": "Paris → Rennes",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1012,
+            "name": "Emma W.",
+            "rating_avg": 4.8
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1006,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "firstname": "Nadia",
+      "lastname": "Kessler",
+      "email": "nadia.k@tranzit.app",
+      "phone": "+33 6 27 27 46 66",
+      "picture": null,
+      "role": "super_admin",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Paris",
+      "created_at": "2026-01-01T08:00:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10071,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10072,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1008,
+      "firstname": "Lucas",
+      "lastname": "Petit",
+      "email": "lucas.p@tranzit.app",
+      "phone": "+33 6 28 21 47 67",
+      "picture": null,
+      "role": "moderator",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Paris",
+      "created_at": "2026-02-09T08:00:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10081,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1009,
+      "firstname": "Marc",
+      "lastname": "Fontaine",
+      "email": "marc.f@mail.fr",
+      "phone": "+33 6 29 22 48 68",
+      "picture": null,
+      "role": "user",
+      "status": "banned",
+      "email_verified": true,
+      "phone_verified": false,
+      "rating_avg": 1.8,
+      "rating_count": 3,
+      "deliveries_count": 3,
+      "city": "Nice",
+      "created_at": "2026-07-07T14:30:00Z",
+      "stats": {
+        "rating_avg": 1.8,
+        "rating_count": 3,
+        "deliveries": 3,
+        "listings": 2,
+        "disputes": 0
+      },
+      "suspension": {
+        "until": null,
+        "reason": "Demandes de paiement hors plateforme répétées.",
+        "by": "Nadia K.",
+        "created_at": "2026-11-20T10:00:00Z"
+      },
+      "verifications": {
+        "email": true,
+        "phone": false,
+        "identity": "pending",
+        "reports_received": 4
+      },
+      "sessions": [],
+      "deliveries": [
+        {
+          "id": 20425,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1010,
+            "name": "Léa G.",
+            "rating_avg": 4.6
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20412,
+          "route": "Lille → Paris",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1011,
+            "name": "Hugo T.",
+            "rating_avg": 4.5
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20399,
+          "route": "Paris → Rennes",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1012,
+            "name": "Emma W.",
+            "rating_avg": 4.8
+          },
+          "price": 15,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1009,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "firstname": "Léa",
+      "lastname": "Garnier",
+      "email": "lea.g@mail.fr",
+      "phone": "+33 6 30 23 49 69",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.6,
+      "rating_count": 17,
+      "deliveries_count": 18,
+      "city": "Lille",
+      "created_at": "2026-08-23T07:55:00Z",
+      "stats": {
+        "rating_avg": 4.6,
+        "rating_count": 17,
+        "deliveries": 18,
+        "listings": 10,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10101,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Lille",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20418,
+          "route": "Lille → Paris",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1011,
+            "name": "Hugo T.",
+            "rating_avg": 4.5
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20405,
+          "route": "Paris → Rennes",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1012,
+            "name": "Emma W.",
+            "rating_avg": 4.8
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20392,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1013,
+            "name": "Yanis A.",
+            "rating_avg": 4.4
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20379,
+          "route": "Paris → Lyon",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1014,
+            "name": "Chloé M.",
+            "rating_avg": 4.9
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20366,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20353,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1011,
+      "firstname": "Hugo",
+      "lastname": "Thomas",
+      "email": "hugo.t@mail.fr",
+      "phone": "+33 6 31 24 50 70",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.5,
+      "rating_count": 11,
+      "deliveries_count": 12,
+      "city": "Bordeaux",
+      "created_at": "2026-04-02T18:10:00Z",
+      "stats": {
+        "rating_avg": 4.5,
+        "rating_count": 11,
+        "deliveries": 12,
+        "listings": 7,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10111,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Bordeaux",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10112,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20411,
+          "route": "Paris → Rennes",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1012,
+            "name": "Emma W.",
+            "rating_avg": 4.8
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20398,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1013,
+            "name": "Yanis A.",
+            "rating_avg": 4.4
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20385,
+          "route": "Paris → Lyon",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1014,
+            "name": "Chloé M.",
+            "rating_avg": 4.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20372,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 20,
+          "status": "delivered"
+        },
+        {
+          "id": 20359,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20346,
+          "route": "Lille → Paris",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1012,
+      "firstname": "Emma",
+      "lastname": "Weber",
+      "email": "emma.w@mail.fr",
+      "phone": "+33 6 32 25 51 60",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.8,
+      "rating_count": 9,
+      "deliveries_count": 9,
+      "city": "Strasbourg",
+      "created_at": "2026-05-30T10:00:00Z",
+      "stats": {
+        "rating_avg": 4.8,
+        "rating_count": 9,
+        "deliveries": 9,
+        "listings": 5,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10121,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Strasbourg",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20404,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1013,
+            "name": "Yanis A.",
+            "rating_avg": 4.4
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20391,
+          "route": "Paris → Lyon",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1014,
+            "name": "Chloé M.",
+            "rating_avg": 4.9
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20378,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20365,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20352,
+          "route": "Lille → Paris",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20339,
+          "route": "Paris → Rennes",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1018,
+            "name": "Manon L.",
+            "rating_avg": 4.3
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1012,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "firstname": "Yanis",
+      "lastname": "Amrani",
+      "email": "yanis.a@mail.fr",
+      "phone": "+33 6 33 26 52 61",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.4,
+      "rating_count": 14,
+      "deliveries_count": 15,
+      "city": "Montpellier",
+      "created_at": "2026-06-11T13:45:00Z",
+      "stats": {
+        "rating_avg": 4.4,
+        "rating_count": 14,
+        "deliveries": 15,
+        "listings": 8,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10131,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Montpellier",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10132,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20397,
+          "route": "Paris → Lyon",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1014,
+            "name": "Chloé M.",
+            "rating_avg": 4.9
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20384,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20371,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20358,
+          "route": "Lille → Paris",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 20,
+          "status": "delivered"
+        },
+        {
+          "id": 20345,
+          "route": "Paris → Rennes",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1018,
+            "name": "Manon L.",
+            "rating_avg": 4.3
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20332,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1019,
+            "name": "Paul G.",
+            "rating_avg": null
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1014,
+      "firstname": "Chloé",
+      "lastname": "Martin",
+      "email": "chloe.m@mail.fr",
+      "phone": "+33 6 34 27 40 62",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.9,
+      "rating_count": 21,
+      "deliveries_count": 23,
+      "city": "Lyon",
+      "created_at": "2026-03-03T11:11:00Z",
+      "stats": {
+        "rating_avg": 4.9,
+        "rating_count": 21,
+        "deliveries": 23,
+        "listings": 12,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10141,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Lyon",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20390,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1015,
+            "name": "Lucas M.",
+            "rating_avg": 4.7
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20377,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20364,
+          "route": "Lille → Paris",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20351,
+          "route": "Paris → Rennes",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1018,
+            "name": "Manon L.",
+            "rating_avg": 4.3
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20338,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1019,
+            "name": "Paul G.",
+            "rating_avg": null
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20325,
+          "route": "Paris → Lyon",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1020,
+            "name": "Zoé L.",
+            "rating_avg": 4.8
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1015,
+      "firstname": "Lucas",
+      "lastname": "Martin",
+      "email": "lucas.m@mail.fr",
+      "phone": "+33 6 35 21 41 63",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.7,
+      "rating_count": 12,
+      "deliveries_count": 12,
+      "city": "Lyon",
+      "created_at": "2026-02-20T09:30:00Z",
+      "stats": {
+        "rating_avg": 4.7,
+        "rating_count": 12,
+        "deliveries": 12,
+        "listings": 7,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10151,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Lyon",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10152,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20383,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20370,
+          "route": "Lille → Paris",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20357,
+          "route": "Paris → Rennes",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1018,
+            "name": "Manon L.",
+            "rating_avg": 4.3
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20344,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1019,
+            "name": "Paul G.",
+            "rating_avg": null
+          },
+          "price": 20,
+          "status": "delivered"
+        },
+        {
+          "id": 20331,
+          "route": "Paris → Lyon",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1020,
+            "name": "Zoé L.",
+            "rating_avg": 4.8
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20318,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1021,
+            "name": "Antoine F.",
+            "rating_avg": 2.9
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1015,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "firstname": "Sarah",
+      "lastname": "Renaud",
+      "email": "sarah.r@tranzit.app",
+      "phone": "+33 6 36 22 42 64",
+      "picture": null,
+      "role": "readonly",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Paris",
+      "created_at": "2026-09-01T08:00:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10161,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1017,
+      "firstname": "Amine",
+      "lastname": "Bouaziz",
+      "email": "amine.b@tranzit.app",
+      "phone": "+33 6 37 23 43 65",
+      "picture": null,
+      "role": "admin",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Paris",
+      "created_at": "2026-01-05T08:00:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10171,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10172,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1018,
+      "firstname": "Manon",
+      "lastname": "Leroy",
+      "email": "manon.l@mail.fr",
+      "phone": "+33 6 38 24 44 66",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.3,
+      "rating_count": 7,
+      "deliveries_count": 7,
+      "city": "Nantes",
+      "created_at": "2026-07-21T17:00:00Z",
+      "stats": {
+        "rating_avg": 4.3,
+        "rating_count": 7,
+        "deliveries": 7,
+        "listings": 4,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10181,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Nantes",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20362,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1019,
+            "name": "Paul G.",
+            "rating_avg": null
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20349,
+          "route": "Paris → Lyon",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1020,
+            "name": "Zoé L.",
+            "rating_avg": 4.8
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20336,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1021,
+            "name": "Antoine F.",
+            "rating_avg": 2.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20323,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1022,
+            "name": "Clara M.",
+            "rating_avg": 4.6
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20310,
+          "route": "Lille → Paris",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1023,
+            "name": "Nathan B.",
+            "rating_avg": 4.0
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20297,
+          "route": "Paris → Rennes",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1018,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1019,
+      "firstname": "Paul",
+      "lastname": "Girard",
+      "email": "paul.g@mail.fr",
+      "phone": "+33 6 39 25 45 67",
+      "picture": null,
+      "role": "user",
+      "status": "unverified",
+      "email_verified": true,
+      "phone_verified": false,
+      "rating_avg": null,
+      "rating_count": 0,
+      "deliveries_count": 0,
+      "city": "Toulouse",
+      "created_at": "2026-11-24T20:12:00Z",
+      "stats": {
+        "rating_avg": null,
+        "rating_count": 0,
+        "deliveries": 0,
+        "listings": 0,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": false,
+        "identity": "none",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10191,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Toulouse",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10192,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [],
+      "notes": []
+    },
+    {
+      "id": 1020,
+      "firstname": "Zoé",
+      "lastname": "Lambert",
+      "email": "zoe.l@mail.fr",
+      "phone": "+33 6 40 26 46 68",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.8,
+      "rating_count": 26,
+      "deliveries_count": 28,
+      "city": "Marseille",
+      "created_at": "2026-02-14T15:00:00Z",
+      "stats": {
+        "rating_avg": 4.8,
+        "rating_count": 26,
+        "deliveries": 28,
+        "listings": 15,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10201,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Marseille",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20348,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1021,
+            "name": "Antoine F.",
+            "rating_avg": 2.9
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20335,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1022,
+            "name": "Clara M.",
+            "rating_avg": 4.6
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20322,
+          "route": "Lille → Paris",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1023,
+            "name": "Nathan B.",
+            "rating_avg": 4.0
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20309,
+          "route": "Paris → Rennes",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20296,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20283,
+          "route": "Paris → Lyon",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1002,
+            "name": "Karim B.",
+            "rating_avg": 4.8
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1021,
+      "firstname": "Antoine",
+      "lastname": "Faure",
+      "email": "antoine.f@mail.fr",
+      "phone": "+33 6 41 27 47 69",
+      "picture": null,
+      "role": "user",
+      "status": "suspended",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 2.9,
+      "rating_count": 8,
+      "deliveries_count": 9,
+      "city": "Grenoble",
+      "created_at": "2026-05-08T09:00:00Z",
+      "stats": {
+        "rating_avg": 2.9,
+        "rating_count": 8,
+        "deliveries": 9,
+        "listings": 5,
+        "disputes": 1
+      },
+      "suspension": {
+        "until": "2026-12-03T00:00:00Z",
+        "reason": "Annulations répétées après acceptation (3 en 10 jours).",
+        "by": "Lucas P.",
+        "created_at": "2026-11-25T17:44:00Z"
+      },
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 2
+      },
+      "sessions": [
+        {
+          "id": 10211,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Grenoble",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10212,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20341,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1022,
+            "name": "Clara M.",
+            "rating_avg": 4.6
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20328,
+          "route": "Lille → Paris",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1023,
+            "name": "Nathan B.",
+            "rating_avg": 4.0
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20315,
+          "route": "Paris → Rennes",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20302,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20289,
+          "route": "Paris → Lyon",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1002,
+            "name": "Karim B.",
+            "rating_avg": 4.8
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20276,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1003,
+            "name": "Thomas N.",
+            "rating_avg": 4.7
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1021,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": 1022,
+      "firstname": "Clara",
+      "lastname": "Mercier",
+      "email": "clara.m@mail.fr",
+      "phone": "+33 6 42 21 48 70",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.6,
+      "rating_count": 4,
+      "deliveries_count": 4,
+      "city": "Bordeaux",
+      "created_at": "2026-10-02T12:00:00Z",
+      "stats": {
+        "rating_avg": 4.6,
+        "rating_count": 4,
+        "deliveries": 4,
+        "listings": 3,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10221,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Bordeaux",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20334,
+          "route": "Lille → Paris",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1023,
+            "name": "Nathan B.",
+            "rating_avg": 4.0
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20321,
+          "route": "Paris → Rennes",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20308,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20295,
+          "route": "Paris → Lyon",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1002,
+            "name": "Karim B.",
+            "rating_avg": 4.8
+          },
+          "price": 20,
+          "status": "disputed"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1023,
+      "firstname": "Nathan",
+      "lastname": "Blanc",
+      "email": "nathan.b@mail.fr",
+      "phone": "+33 6 43 22 49 60",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": false,
+      "rating_avg": 4.0,
+      "rating_count": 2,
+      "deliveries_count": 2,
+      "city": "Metz",
+      "created_at": "2026-10-28T08:20:00Z",
+      "stats": {
+        "rating_avg": 4.0,
+        "rating_count": 2,
+        "deliveries": 2,
+        "listings": 2,
+        "disputes": 0
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": false,
+        "identity": "pending",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10231,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Metz",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        },
+        {
+          "id": 10232,
+          "device": "Pixel 8 · app TranZit",
+          "location": "Lyon",
+          "ip": "92.154.x.x",
+          "last_used_at": "2026-11-20T18:02:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20327,
+          "route": "Paris → Rennes",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1024,
+            "name": "Jade R.",
+            "rating_avg": 4.9
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20314,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 18,
+          "status": "in_transit"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": 1024,
+      "firstname": "Jade",
+      "lastname": "Rousseau",
+      "email": "jade.r@mail.fr",
+      "phone": "+33 6 44 23 50 61",
+      "picture": null,
+      "role": "user",
+      "status": "active",
+      "email_verified": true,
+      "phone_verified": true,
+      "rating_avg": 4.9,
+      "rating_count": 31,
+      "deliveries_count": 33,
+      "city": "Paris",
+      "created_at": "2026-01-29T07:00:00Z",
+      "stats": {
+        "rating_avg": 4.9,
+        "rating_count": 31,
+        "deliveries": 33,
+        "listings": 17,
+        "disputes": 1
+      },
+      "suspension": null,
+      "verifications": {
+        "email": true,
+        "phone": true,
+        "identity": "verified",
+        "reports_received": 0
+      },
+      "sessions": [
+        {
+          "id": 10241,
+          "device": "iPhone 15 · app TranZit",
+          "location": "Paris",
+          "ip": "81.65.x.x",
+          "last_used_at": "2026-11-26T11:20:00Z"
+        }
+      ],
+      "deliveries": [
+        {
+          "id": 20320,
+          "route": "Bordeaux → Toulouse",
+          "date": "2026-11-26T08:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1001,
+            "name": "Sophie L.",
+            "rating_avg": 4.9
+          },
+          "price": 24,
+          "status": "delivered"
+        },
+        {
+          "id": 20307,
+          "route": "Paris → Lyon",
+          "date": "2026-11-22T09:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1002,
+            "name": "Karim B.",
+            "rating_avg": 4.8
+          },
+          "price": 18,
+          "status": "in_transit"
+        },
+        {
+          "id": 20294,
+          "route": "Paris → Bordeaux",
+          "date": "2026-11-18T10:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1003,
+            "name": "Thomas N.",
+            "rating_avg": 4.7
+          },
+          "price": 15,
+          "status": "delivered"
+        },
+        {
+          "id": 20281,
+          "route": "Lyon → Marseille",
+          "date": "2026-11-14T11:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1004,
+            "name": "Camille R.",
+            "rating_avg": 5.0
+          },
+          "price": 20,
+          "status": "disputed"
+        },
+        {
+          "id": 20268,
+          "route": "Lille → Paris",
+          "date": "2026-11-10T12:00:00Z",
+          "role": "sender",
+          "counterpart": {
+            "id": 1005,
+            "name": "Inès D.",
+            "rating_avg": null
+          },
+          "price": 22,
+          "status": "delivered"
+        },
+        {
+          "id": 20255,
+          "route": "Paris → Rennes",
+          "date": "2026-11-06T13:00:00Z",
+          "role": "carrier",
+          "counterpart": {
+            "id": 1006,
+            "name": "Julien M.",
+            "rating_avg": 3.1
+          },
+          "price": 26,
+          "status": "delivered"
+        }
+      ],
+      "notes": [
+        {
+          "id": 1024,
+          "author": "Lucas P.",
+          "body": "Litige #DSP-0171 résolu à l'amiable, aucun tort retenu.",
+          "created_at": "2026-11-14T10:00:00Z"
+        }
+      ]
+    }
+  ]
+}

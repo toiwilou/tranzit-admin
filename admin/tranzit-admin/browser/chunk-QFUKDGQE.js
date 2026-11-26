@@ -1,0 +1,1 @@
+import{Da as s,h as r,l as t,m as o}from"./chunk-HHZCS3SV.js";var d=class a{ds=o(s);get(e){return this.ds.get("/admin/dashboard","dashboard",{period:e})}badges$=this.ds.get("/admin/badges","badges").pipe(r(1));static \u0275fac=function(i){return new(i||a)};static \u0275prov=t({token:a,factory:a.\u0275fac,providedIn:"root"})};export{d as a};

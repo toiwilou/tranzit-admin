@@ -1,0 +1,26 @@
+name: Deploy
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:   # permet de lancer à la main depuis GitHub
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Déploiement FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST_TRANZIT_ADMIN }}
+          username: ${{ secrets.FTP_USER_TRANZIT_ADMIN }}
+          password: ${{ secrets.FTP_PASSWORD_TRANZIT_ADMIN }}
+          protocol: ftp
+          local-dir: ./admin/dist/tranzit-admin/browser/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/data/**

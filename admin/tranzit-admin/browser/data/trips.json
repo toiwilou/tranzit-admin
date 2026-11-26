@@ -1,0 +1,387 @@
+{
+  "success": true,
+  "data": {
+    "counts": {
+      "upcoming": 534,
+      "schedules": 86
+    },
+    "items": [
+      {
+        "id": 5530,
+        "departure_city": "Paris",
+        "arrival_city": "Marseille",
+        "departure_at": "2026-11-27T07:30:00Z",
+        "carrier": {
+          "id": 1003,
+          "name": "Thomas N.",
+          "rating_avg": 4.7
+        },
+        "vehicle": "Berline",
+        "capacity": 3,
+        "booked": 1,
+        "offers_count": 4,
+        "status": "published",
+        "kind": "recurring",
+        "schedule": {
+          "id": 230,
+          "weekdays": [
+            5
+          ],
+          "time": "07:30",
+          "ends_on": "2027-03-31",
+          "generated_until": "2026-12-24",
+          "next": [
+            {
+              "date": "2026-11-27T07:30:00Z",
+              "booked": 1,
+              "offers_count": 4
+            },
+            {
+              "date": "2026-12-04T07:30:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-11T07:30:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-18T07:30:00Z",
+              "booked": 0,
+              "offers_count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 5528,
+        "departure_city": "Paris",
+        "arrival_city": "Lyon",
+        "departure_at": "2026-11-27T08:30:00Z",
+        "carrier": {
+          "id": 1002,
+          "name": "Karim B.",
+          "rating_avg": 4.8
+        },
+        "vehicle": "Citadine",
+        "capacity": 2,
+        "booked": 2,
+        "offers_count": 0,
+        "status": "full",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5521,
+        "departure_city": "Lille",
+        "arrival_city": "Paris",
+        "departure_at": "2026-11-26T14:00:00Z",
+        "carrier": {
+          "id": 1010,
+          "name": "Léa G.",
+          "rating_avg": 4.6
+        },
+        "vehicle": "Break",
+        "capacity": 4,
+        "booked": 1,
+        "offers_count": 2,
+        "status": "in_progress",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5519,
+        "departure_city": "Lyon",
+        "arrival_city": "Marseille",
+        "departure_at": "2026-11-28T09:00:00Z",
+        "carrier": {
+          "id": 1001,
+          "name": "Sophie L.",
+          "rating_avg": 4.9
+        },
+        "vehicle": "Berline",
+        "capacity": 2,
+        "booked": 0,
+        "offers_count": 1,
+        "status": "published",
+        "kind": "recurring",
+        "schedule": {
+          "id": 219,
+          "weekdays": [
+            6
+          ],
+          "time": "09:00",
+          "ends_on": null,
+          "generated_until": "2026-12-26",
+          "next": [
+            {
+              "date": "2026-11-28T09:00:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-05T09:00:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-12T09:00:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-19T09:00:00Z",
+              "booked": 0,
+              "offers_count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 5517,
+        "departure_city": "Bordeaux",
+        "arrival_city": "Toulouse",
+        "departure_at": "2026-11-28T10:15:00Z",
+        "carrier": {
+          "id": 1011,
+          "name": "Hugo T.",
+          "rating_avg": 4.5
+        },
+        "vehicle": "Utilitaire",
+        "capacity": 3,
+        "booked": 0,
+        "offers_count": 3,
+        "status": "published",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5512,
+        "departure_city": "Nantes",
+        "arrival_city": "Rennes",
+        "departure_at": "2026-11-29T17:00:00Z",
+        "carrier": {
+          "id": 1006,
+          "name": "Julien M.",
+          "rating_avg": 3.1
+        },
+        "vehicle": "Citadine",
+        "capacity": 2,
+        "booked": 0,
+        "offers_count": 0,
+        "status": "flagged",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5508,
+        "departure_city": "Paris",
+        "arrival_city": "Bordeaux",
+        "departure_at": "2026-11-30T06:45:00Z",
+        "carrier": {
+          "id": 1001,
+          "name": "Sophie L.",
+          "rating_avg": 4.9
+        },
+        "vehicle": "Berline",
+        "capacity": 3,
+        "booked": 0,
+        "offers_count": 2,
+        "status": "published",
+        "kind": "recurring",
+        "schedule": {
+          "id": 208,
+          "weekdays": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "time": "06:45",
+          "ends_on": "2027-01-31",
+          "generated_until": "2026-12-28",
+          "next": [
+            {
+              "date": "2026-11-30T06:45:00Z",
+              "booked": 0,
+              "offers_count": 2
+            },
+            {
+              "date": "2026-12-07T06:45:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-14T06:45:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-21T06:45:00Z",
+              "booked": 0,
+              "offers_count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 5501,
+        "departure_city": "Strasbourg",
+        "arrival_city": "Metz",
+        "departure_at": "2026-11-30T12:00:00Z",
+        "carrier": {
+          "id": 1012,
+          "name": "Emma W.",
+          "rating_avg": 4.8
+        },
+        "vehicle": "Citadine",
+        "capacity": 1,
+        "booked": 0,
+        "offers_count": 0,
+        "status": "cancelled",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5496,
+        "departure_city": "Montpellier",
+        "arrival_city": "Nice",
+        "departure_at": "2026-12-01T08:00:00Z",
+        "carrier": {
+          "id": 1013,
+          "name": "Yanis A.",
+          "rating_avg": 4.4
+        },
+        "vehicle": "Break",
+        "capacity": 2,
+        "booked": 0,
+        "offers_count": 1,
+        "status": "published",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5490,
+        "departure_city": "Lyon",
+        "arrival_city": "Grenoble",
+        "departure_at": "2026-12-02T18:30:00Z",
+        "carrier": {
+          "id": 1014,
+          "name": "Chloé M.",
+          "rating_avg": 4.9
+        },
+        "vehicle": "Berline",
+        "capacity": 2,
+        "booked": 0,
+        "offers_count": 0,
+        "status": "published",
+        "kind": "recurring",
+        "schedule": {
+          "id": 290,
+          "weekdays": [
+            3
+          ],
+          "time": "18:30",
+          "ends_on": "2027-06-30",
+          "generated_until": "2026-12-30",
+          "next": [
+            {
+              "date": "2026-12-02T18:30:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-09T18:30:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-16T18:30:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-23T18:30:00Z",
+              "booked": 0,
+              "offers_count": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": 5486,
+        "departure_city": "Marseille",
+        "arrival_city": "Nice",
+        "departure_at": "2026-12-03T07:00:00Z",
+        "carrier": {
+          "id": 1020,
+          "name": "Zoé L.",
+          "rating_avg": 4.8
+        },
+        "vehicle": "Utilitaire",
+        "capacity": 5,
+        "booked": 1,
+        "offers_count": 2,
+        "status": "published",
+        "kind": "one_off",
+        "schedule": null
+      },
+      {
+        "id": 5480,
+        "departure_city": "Paris",
+        "arrival_city": "Lille",
+        "departure_at": "2026-12-04T16:00:00Z",
+        "carrier": {
+          "id": 1024,
+          "name": "Jade R.",
+          "rating_avg": 4.9
+        },
+        "vehicle": "Berline",
+        "capacity": 3,
+        "booked": 0,
+        "offers_count": 1,
+        "status": "published",
+        "kind": "recurring",
+        "schedule": {
+          "id": 280,
+          "weekdays": [
+            5
+          ],
+          "time": "16:00",
+          "ends_on": null,
+          "generated_until": "2027-01-01",
+          "next": [
+            {
+              "date": "2026-12-04T16:00:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-11T16:00:00Z",
+              "booked": 0,
+              "offers_count": 1
+            },
+            {
+              "date": "2026-12-18T16:00:00Z",
+              "booked": 0,
+              "offers_count": 0
+            },
+            {
+              "date": "2026-12-25T16:00:00Z",
+              "booked": 0,
+              "offers_count": 0
+            }
+          ]
+        }
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "per_page": 10,
+      "total": 12,
+      "last_page": 2
+    }
+  }
+}
