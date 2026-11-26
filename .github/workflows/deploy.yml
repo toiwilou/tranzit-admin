@@ -35,4 +35,3 @@ jobs:
           exclude: |
             **/.git*
             **/.git*/**
-            **/data/**
