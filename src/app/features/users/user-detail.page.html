@@ -1,0 +1,187 @@
+<div class="page">
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a routerLink="/users">Membres</a><span>/</span><span style="color: var(--ink)">{{ fullName() || '…' }}</span>
+  </nav>
+
+  @if (user(); as u) {
+    <!-- En-tête -->
+    <section class="card card--pad row" style="gap: 18px; flex-wrap: wrap">
+      <app-avatar [name]="fullName()" [src]="u.picture" [size]="64" />
+      <div class="stack grow" style="gap: 6px; flex-basis: 280px">
+        <div class="row" style="gap: 10px; flex-wrap: wrap">
+          <h1 style="font-size: 24px; font-weight: 600">{{ fullName() }}</h1>
+          <app-status domain="user" [code]="u.status" />
+          @if (u.role !== 'user') {
+            <app-status domain="role" [code]="u.role" />
+          }
+          <span class="mono small muted">{{ u.id | ref: 'USR' }}</span>
+        </div>
+        <span class="muted">{{ u.email }} · {{ u.phone || 'pas de téléphone' }} · {{ u.city }} · inscrit le {{ u.created_at | date: 'dd/MM/yyyy' }}</span>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn" [disabled]="busy()" (click)="resetPassword()">Réinitialiser le mot de passe</button>
+        <button type="button" class="btn" [disabled]="busy() || !u.sessions.length" (click)="logoutEverywhere()">Déconnecter partout</button>
+        @if (isSuspended()) {
+          <button type="button" class="btn btn--success" [disabled]="busy()" (click)="unsuspend()">Lever la suspension</button>
+        } @else {
+          <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="showSuspend.set(!showSuspend())">Suspendre le compte</button>
+        }
+      </div>
+    </section>
+
+    <!-- Formulaire de suspension -->
+    @if (showSuspend()) {
+      <section class="card card--pad stack">
+        <h2 class="card-title">Suspendre {{ fullName() }}</h2>
+        <p class="muted" style="margin: 0">Ses annonces seront masquées, ses offres en cours retirées et ses sessions fermées.</p>
+        <div class="toolbar" style="align-items: flex-end">
+          <label class="field" style="width: 160px">
+            Durée
+            <select class="select" [value]="suspendDays()" (change)="suspendDays.set(+text($event))">
+              <option [value]="1">1 jour</option>
+              <option [value]="3">3 jours</option>
+              <option [value]="7">7 jours</option>
+              <option [value]="30">30 jours</option>
+            </select>
+          </label>
+          <label class="field grow" style="min-width: 240px">
+            Motif (visible par le membre)
+            <input class="input" [value]="suspendReason()" (input)="suspendReason.set(text($event))" placeholder="Ex. annulations répétées après acceptation" />
+          </label>
+          <button type="button" class="btn" (click)="showSuspend.set(false)">Annuler</button>
+          <button type="button" class="btn btn--danger-solid" [disabled]="busy()" (click)="confirmSuspend()">Confirmer la suspension</button>
+        </div>
+      </section>
+    }
+
+    @if (u.suspension; as s) {
+      <div class="alert alert--amber" role="status">
+        <app-icon name="alert" />
+        <span>
+          <strong>
+            @if (s.until) {
+              Compte suspendu jusqu'au {{ s.until | date: 'd MMM y' }}
+            } @else {
+              Compte banni définitivement
+            }
+          </strong>
+          par {{ s.by }} · motif : {{ s.reason }}
+        </span>
+      </div>
+    }
+
+    <!-- Chiffres -->
+    <div class="grid-auto" style="--min: 160px">
+      <div class="card kpi">
+        <span class="kpi__label">Note moyenne</span>
+        <span class="kpi__value" style="font-size: 22px">{{ u.stats.rating_avg !== null ? (u.stats.rating_avg | number: '1.1-1') + ' / 5' : '—' }}</span>
+      </div>
+      <div class="card kpi"><span class="kpi__label">Avis reçus</span><span class="kpi__value" style="font-size: 22px">{{ u.stats.rating_count }}</span></div>
+      <div class="card kpi"><span class="kpi__label">Livraisons</span><span class="kpi__value" style="font-size: 22px">{{ u.stats.deliveries }}</span></div>
+      <div class="card kpi"><span class="kpi__label">Annonces publiées</span><span class="kpi__value" style="font-size: 22px">{{ u.stats.listings }}</span></div>
+      <div class="card kpi"><span class="kpi__label">Litiges</span><span class="kpi__value" style="font-size: 22px">{{ u.stats.disputes }}</span></div>
+    </div>
+
+    <div class="split">
+      <!-- Historique -->
+      <section class="card" style="flex: 2 1 520px">
+        <div class="tabs" style="padding: 0 12px" role="tablist" aria-label="Historique">
+          @for (t of tabs; track t) {
+            <button type="button" role="tab" class="tab" [class.is-active]="tab() === t" [attr.aria-selected]="tab() === t" (click)="tab.set(t)">{{ t }}</button>
+          }
+        </div>
+        @if (tab() === 'Livraisons') {
+          @if (u.deliveries.length) {
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Livraison</th>
+                    <th>Rôle</th>
+                    <th>Avec</th>
+                    <th class="right">Prix</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (h of u.deliveries; track h.id) {
+                    <tr>
+                      <td>
+                        <span class="cell-main">
+                          <span>{{ h.route }}</span>
+                          <span class="cell-sub mono">{{ h.id | ref: 'DLV' }} · {{ h.date | date: 'dd/MM' }}</span>
+                        </span>
+                      </td>
+                      <td class="small">{{ h.role === 'carrier' ? 'Transporteur' : 'Expéditeur' }}</td>
+                      <td class="small"><a [routerLink]="['/users', h.counterpart.id]">{{ h.counterpart.name }}</a></td>
+                      <td class="mono small right">{{ h.price | currency: 'EUR' }}</td>
+                      <td><app-status domain="delivery" [code]="h.status" /></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <app-state [empty]="true" emptyText="Aucune livraison pour ce membre." />
+          }
+        } @else {
+          <app-state [empty]="true" [emptyText]="'Onglet « ' + tab() + ' » : à brancher sur l’API (GET /admin/users/' + u.id + '/…).'" />
+        }
+      </section>
+
+      <!-- Colonne droite -->
+      <div class="stack" style="flex: 1 1 300px; gap: 16px">
+        <section class="card card--pad stack">
+          <h2 class="card-title">Vérifications</h2>
+          <div class="row" style="justify-content: space-between">
+            <span>E-mail</span>
+            <span class="pill" [class]="u.verifications.email ? 'pill pill--green' : 'pill pill--blue'">{{ u.verifications.email ? 'Vérifié' : 'Non vérifié' }}</span>
+          </div>
+          <div class="row" style="justify-content: space-between">
+            <span>Téléphone</span>
+            <span class="pill" [class]="u.verifications.phone ? 'pill pill--green' : 'pill pill--blue'">{{ u.verifications.phone ? 'Vérifié' : 'Non vérifié' }}</span>
+          </div>
+          <div class="row" style="justify-content: space-between">
+            <span>Pièce d'identité</span>
+            @switch (u.verifications.identity) {
+              @case ('verified') { <span class="pill pill--green">Vérifiée</span> }
+              @case ('pending') { <span class="pill pill--blue">À vérifier</span> }
+              @default { <span class="pill pill--gray">Non fournie</span> }
+            }
+          </div>
+          <div class="row" style="justify-content: space-between">
+            <span>Signalements reçus</span>
+            <span class="pill" [class]="u.verifications.reports_received ? 'pill pill--amber' : 'pill pill--gray'">{{ u.verifications.reports_received }}</span>
+          </div>
+        </section>
+
+        <section class="card card--pad stack">
+          <h2 class="card-title">Sessions actives · {{ u.sessions.length }}</h2>
+          @for (s of u.sessions; track s.id) {
+            <div class="cell-main">
+              <span>{{ s.device }}</span>
+              <span class="cell-sub">{{ s.location }} · {{ s.ip }} · {{ s.last_used_at | timeAgo }}</span>
+            </div>
+          } @empty {
+            <span class="muted small">Aucune session ouverte.</span>
+          }
+        </section>
+
+        <section class="card card--pad stack">
+          <h2 class="card-title">Notes internes</h2>
+          @for (n of u.notes; track n.id) {
+            <div class="note">
+              <strong>{{ n.author }}</strong> · {{ n.created_at | date: 'd MMM' }}<br />{{ n.body }}
+            </div>
+          }
+          <textarea class="textarea" placeholder="Ajouter une note visible des admins uniquement…" [value]="note()" (input)="note.set(text($event))"></textarea>
+          <button type="button" class="btn btn--sm" style="align-self: flex-end" [disabled]="busy() || !note().trim()" (click)="addNote()">Ajouter la note</button>
+        </section>
+      </div>
+    </div>
+  } @else {
+    <div class="card">
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    </div>
+  }
+</div>

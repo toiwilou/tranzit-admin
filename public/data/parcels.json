@@ -1,0 +1,338 @@
+{
+  "success": true,
+  "data": {
+    "counts": {
+      "published": 318,
+      "negotiating": 146,
+      "booked": 121,
+      "in_transit": 84,
+      "delivered": 233
+    },
+    "items": [
+      {
+        "id": 8812,
+        "title": "Livres anciens",
+        "departure_city": "Paris",
+        "arrival_city": "Lyon",
+        "size": "medium",
+        "weight_kg": 4,
+        "sender": {
+          "id": 1004,
+          "name": "Camille R.",
+          "rating_avg": 5.0
+        },
+        "budget": 20,
+        "agreed_price": null,
+        "status": "published",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-24T09:00:00Z"
+      },
+      {
+        "id": 8809,
+        "title": "Guitare",
+        "departure_city": "Lille",
+        "arrival_city": "Nantes",
+        "size": "large",
+        "weight_kg": 6,
+        "sender": {
+          "id": 1011,
+          "name": "Hugo T.",
+          "rating_avg": 4.5
+        },
+        "budget": 35,
+        "agreed_price": null,
+        "status": "published",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-21T09:00:00Z"
+      },
+      {
+        "id": 8801,
+        "title": "Cartons de déménagement",
+        "departure_city": "Rennes",
+        "arrival_city": "Brest",
+        "size": "large",
+        "weight_kg": 18,
+        "sender": {
+          "id": 1005,
+          "name": "Inès D.",
+          "rating_avg": null
+        },
+        "budget": 40,
+        "agreed_price": null,
+        "status": "published",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-25T09:00:00Z"
+      },
+      {
+        "id": 8798,
+        "title": "Machine à café",
+        "departure_city": "Paris",
+        "arrival_city": "Rennes",
+        "size": "medium",
+        "weight_kg": 5,
+        "sender": {
+          "id": 1018,
+          "name": "Manon L.",
+          "rating_avg": 4.3
+        },
+        "budget": 22,
+        "agreed_price": null,
+        "status": "published",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-22T09:00:00Z"
+      },
+      {
+        "id": 8790,
+        "title": "Lampe de bureau",
+        "departure_city": "Montrouge",
+        "arrival_city": "Lyon",
+        "size": "medium",
+        "weight_kg": 3,
+        "sender": {
+          "id": 1010,
+          "name": "Léa G.",
+          "rating_avg": 4.6
+        },
+        "budget": 20,
+        "agreed_price": 18,
+        "status": "negotiating",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": 8784,
+        "title": "Vélo enfant",
+        "departure_city": "Lyon",
+        "arrival_city": "Grenoble",
+        "size": "large",
+        "weight_kg": 9,
+        "sender": {
+          "id": 1013,
+          "name": "Yanis A.",
+          "rating_avg": 4.4
+        },
+        "budget": 25,
+        "agreed_price": 25,
+        "status": "negotiating",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": 8779,
+        "title": "Plantes en pot",
+        "departure_city": "Bordeaux",
+        "arrival_city": "Toulouse",
+        "size": "medium",
+        "weight_kg": 6,
+        "sender": {
+          "id": 1022,
+          "name": "Clara M.",
+          "rating_avg": 4.6
+        },
+        "budget": 15,
+        "agreed_price": 14,
+        "status": "negotiating",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-21T09:00:00Z"
+      },
+      {
+        "id": 8770,
+        "title": "Platine vinyle",
+        "departure_city": "Paris",
+        "arrival_city": "Bordeaux",
+        "size": "medium",
+        "weight_kg": 5,
+        "sender": {
+          "id": 1012,
+          "name": "Emma W.",
+          "rating_avg": 4.8
+        },
+        "budget": 25,
+        "agreed_price": 22,
+        "status": "booked",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-24T09:00:00Z"
+      },
+      {
+        "id": 8762,
+        "title": "Sac de sport",
+        "departure_city": "Nice",
+        "arrival_city": "Marseille",
+        "size": "small",
+        "weight_kg": 2,
+        "sender": {
+          "id": 1009,
+          "name": "Marc F.",
+          "rating_avg": 1.8
+        },
+        "budget": 12,
+        "agreed_price": 12,
+        "status": "booked",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-22T09:00:00Z"
+      },
+      {
+        "id": 8758,
+        "title": "Tableau encadré",
+        "departure_city": "Paris",
+        "arrival_city": "Lille",
+        "size": "large",
+        "weight_kg": 4,
+        "sender": {
+          "id": 1024,
+          "name": "Jade R.",
+          "rating_avg": 4.9
+        },
+        "budget": 30,
+        "agreed_price": 28,
+        "status": "booked",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-24T09:00:00Z"
+      },
+      {
+        "id": 8741,
+        "title": "Valise de vêtements",
+        "departure_city": "Paris",
+        "arrival_city": "Marseille",
+        "size": "large",
+        "weight_kg": 14,
+        "sender": {
+          "id": 1001,
+          "name": "Sophie L.",
+          "rating_avg": 4.9
+        },
+        "budget": 30,
+        "agreed_price": 30,
+        "status": "in_transit",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-25T09:00:00Z"
+      },
+      {
+        "id": 8736,
+        "title": "Écran 27 pouces",
+        "departure_city": "Lille",
+        "arrival_city": "Paris",
+        "size": "large",
+        "weight_kg": 7,
+        "sender": {
+          "id": 1014,
+          "name": "Chloé M.",
+          "rating_avg": 4.9
+        },
+        "budget": 26,
+        "agreed_price": 26,
+        "status": "in_transit",
+        "flags": [
+          "late"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": 8730,
+        "title": "Carton de vaisselle",
+        "departure_city": "Lyon",
+        "arrival_city": "Marseille",
+        "size": "medium",
+        "weight_kg": 8,
+        "sender": {
+          "id": 1015,
+          "name": "Lucas M.",
+          "rating_avg": 4.7
+        },
+        "budget": 21,
+        "agreed_price": 21,
+        "status": "in_transit",
+        "flags": [
+          "fragile"
+        ],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-20T09:00:00Z"
+      },
+      {
+        "id": 8702,
+        "title": "Cadre photo",
+        "departure_city": "Paris",
+        "arrival_city": "Bordeaux",
+        "size": "medium",
+        "weight_kg": 2,
+        "sender": {
+          "id": 1004,
+          "name": "Camille R.",
+          "rating_avg": 5.0
+        },
+        "budget": 24,
+        "agreed_price": 24,
+        "status": "delivered",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-22T09:00:00Z"
+      },
+      {
+        "id": 8695,
+        "title": "Jeu de société",
+        "departure_city": "Lyon",
+        "arrival_city": "Paris",
+        "size": "small",
+        "weight_kg": 1,
+        "sender": {
+          "id": 1015,
+          "name": "Lucas M.",
+          "rating_avg": 4.7
+        },
+        "budget": 10,
+        "agreed_price": 10,
+        "status": "delivered",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-21T09:00:00Z"
+      },
+      {
+        "id": 8690,
+        "title": "Chaise vintage",
+        "departure_city": "Marseille",
+        "arrival_city": "Nice",
+        "size": "large",
+        "weight_kg": 6,
+        "sender": {
+          "id": 1020,
+          "name": "Zoé L.",
+          "rating_avg": 4.8
+        },
+        "budget": 28,
+        "agreed_price": 25,
+        "status": "delivered",
+        "flags": [],
+        "deliver_before": "2026-12-05",
+        "created_at": "2026-11-22T09:00:00Z"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "per_page": 100,
+      "total": 16,
+      "last_page": 1
+    }
+  }
+}

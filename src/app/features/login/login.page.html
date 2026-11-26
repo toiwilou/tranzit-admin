@@ -1,0 +1,96 @@
+<div class="login">
+  <section class="hero">
+    <div class="hero__brand">
+      <span class="hero__logo"><img src="images/logo.png" alt="" /></span>
+      <span class="hero__name">
+        <strong>TranZit</strong>
+        <small>BACK-OFFICE</small>
+      </span>
+    </div>
+
+    <div class="hero__pitch">
+      <h1>Gardez la route dégagée pour chaque colis.</h1>
+      <p>Membres, annonces, négociations, livraisons et litiges : toute la plateforme depuis un seul poste de pilotage.</p>
+      <div class="hero__stats">
+        <span><strong class="mono">4 812</strong><small>membres actifs</small></span>
+        <span><strong class="mono">97,1 %</strong><small>livraisons réussies</small></span>
+        <span><strong class="mono">26 h</strong><small>résolution litige</small></span>
+      </div>
+    </div>
+
+    <small class="hero__foot">Accès réservé à l'équipe TranZit · toutes les actions sont journalisées</small>
+  </section>
+
+  <section class="panel">
+    <form class="form" (submit)="submit($event)" novalidate>
+      <div>
+        <h2>Connexion</h2>
+        <p class="muted">Identifiez-vous avec votre compte administrateur.</p>
+      </div>
+
+      @if (expired() && !error()) {
+        <div class="alert alert--amber" role="status">
+          <app-icon name="alert" />
+          <span>Votre session a expiré, reconnectez-vous.</span>
+        </div>
+      }
+
+      @if (error(); as message) {
+        <div class="alert alert--red" role="alert">
+          <app-icon name="alert" />
+          <span>{{ message }}</span>
+        </div>
+      }
+
+      <label class="field">
+        Adresse e-mail
+        <input
+          class="input"
+          type="email"
+          autocomplete="username"
+          [value]="email()"
+          (input)="email.set(value($event))"
+          required
+        />
+      </label>
+
+      <label class="field">
+        <span class="row" style="justify-content: space-between">
+          Mot de passe
+          <a href="#" (click)="$event.preventDefault()">Oublié ?</a>
+        </span>
+        <input
+          class="input"
+          [class.input--error]="error()"
+          type="password"
+          autocomplete="current-password"
+          [value]="password()"
+          (input)="password.set(value($event))"
+          required
+        />
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" [checked]="remember()" (change)="remember.set(!remember())" />
+        Rester connecté sur ce poste
+      </label>
+
+      <button type="submit" class="btn btn--primary btn--block submit" [disabled]="loading()">
+        @if (loading()) {
+          <span class="spinner spinner--light"></span> Connexion…
+        } @else {
+          Se connecter <app-icon name="arrowRight" [size]="16" />
+        }
+      </button>
+
+      <div class="alert alert--info">
+        <app-icon name="moderation" />
+        @if (mock) {
+          <span><strong>Mode démo</strong> : n'importe quel e-mail, mot de passe de 6 caractères minimum (moins de 6 → erreur, pour tester).</span>
+        } @else {
+          <span>Seuls les comptes au rôle <span class="mono">admin</span>, <span class="mono">moderator</span> ou <span class="mono">super_admin</span> peuvent se connecter ici.</span>
+        }
+      </div>
+    </form>
+  </section>
+</div>

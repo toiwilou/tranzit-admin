@@ -1,0 +1,112 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Paramètres</h1>
+      <p>Règles de la plateforme, équipe et journal d'audit</p>
+    </div>
+  </div>
+
+  <div class="split" style="gap: 24px">
+    <nav class="settings-nav" aria-label="Sections">
+      @for (s of sections; track s.id) {
+        <a routerLink="." [fragment]="s.id">{{ s.label }}</a>
+      }
+    </nav>
+
+    <div class="stack" style="flex: 1 1 520px; gap: 16px">
+      <!-- Règles -->
+      <section class="card" id="rules">
+        <div class="card-section">
+          <h2 class="card-title">Règles de la plateforme</h2>
+          <p class="muted small" style="margin: 4px 0 0">Appliquées par l'API dès l'enregistrement.</p>
+        </div>
+        @if (form(); as f) {
+          @for (r of f.rules; track r.key) {
+            <div class="card-section row" style="gap: 16px; flex-wrap: wrap">
+              <span class="cell-main grow" style="flex-basis: 260px">
+                <span>{{ r.label }}</span>
+                <span class="cell-sub">{{ r.hint }}</span>
+              </span>
+              <label class="unit-input">
+                <span class="sr-only">{{ r.label }}</span>
+                <input type="number" min="0" class="mono" [value]="r.value" [disabled]="!canEdit()" (input)="setRule(r.key, $event)" />
+                <span class="small muted">{{ r.unit }}</span>
+              </label>
+            </div>
+          }
+          <div class="card-section row" style="gap: 16px">
+            <span class="cell-main grow">
+              <span>Téléphone vérifié obligatoire pour publier</span>
+              <span class="cell-sub">Les comptes non vérifiés peuvent seulement consulter</span>
+            </span>
+            <button type="button" role="switch" class="switch" [attr.aria-checked]="f.phone_required_to_publish" [disabled]="!canEdit()" (click)="togglePhone()" aria-label="Téléphone vérifié obligatoire"></button>
+          </div>
+          <div class="card-section row" style="justify-content: flex-end">
+            <button type="button" class="btn" [disabled]="!dirty() || saving()" (click)="cancel()">Annuler</button>
+            <button type="button" class="btn btn--primary" [disabled]="!dirty() || saving() || !canEdit()" (click)="save(f)">Enregistrer</button>
+          </div>
+        } @else {
+          <app-state [loading]="settingsRes.isLoading()" [error]="settingsRes.error()" (retry)="settingsRes.reload()" />
+        }
+      </section>
+
+      <!-- Équipe -->
+      <section class="card" id="team">
+        <div class="card-head">
+          <h2>Équipe · {{ team()?.length ?? 0 }}</h2>
+          @if (canEdit()) {
+            <button type="button" class="btn btn--sm" (click)="showInvite.set(!showInvite())"><app-icon name="plus" [size]="14" />Inviter</button>
+          }
+        </div>
+        @if (showInvite()) {
+          <div class="card-section toolbar" style="align-items: flex-end; background: var(--surface-2)">
+            <label class="field grow" style="min-width: 220px">
+              E-mail
+              <input class="input" type="email" placeholder="prenom.n@tranzit.app" [value]="inviteEmail()" (input)="inviteEmail.set(text($event))" />
+            </label>
+            <label class="field" style="width: 170px">
+              Rôle
+              <select class="select" [value]="inviteRole()" (change)="inviteRole.set($any(text($event)))">
+                @for (r of adminRoles; track r.value) {
+                  <option [value]="r.value">{{ r.label }}</option>
+                }
+              </select>
+            </label>
+            <button type="button" class="btn" (click)="showInvite.set(false)">Annuler</button>
+            <button type="button" class="btn btn--primary" [disabled]="saving()" (click)="invite()">Envoyer l'invitation</button>
+          </div>
+        }
+        @for (m of team(); track m.id) {
+          <div class="list-row">
+            <app-avatar [name]="m.name" [size]="32" [dark]="true" />
+            <span class="cell-main grow">
+              <span>{{ m.name }}</span>
+              <span class="cell-sub">{{ m.email }} · vu {{ m.last_seen_at | timeAgo }}</span>
+            </span>
+            <app-status domain="role" [code]="m.role" />
+          </div>
+        } @empty {
+          <app-state [loading]="teamRes.isLoading()" [error]="teamRes.error()" (retry)="teamRes.reload()" />
+        }
+      </section>
+
+      <!-- Audit -->
+      <section class="card" id="audit">
+        <div class="card-head"><h2>Journal d'audit</h2></div>
+        @if (audit(); as a) {
+          @for (log of a.items; track log.id) {
+            <div class="list-row small" style="flex-wrap: wrap; gap: 6px 14px">
+              <span class="mono muted" style="width: 110px">{{ log.at | date: 'dd/MM HH:mm' }}</span>
+              <span style="width: 90px; font-weight: 500">{{ log.actor }}</span>
+              <span class="grow" style="flex-basis: 220px">{{ log.action }}</span>
+              <span class="mono muted">{{ log.ref }}</span>
+            </div>
+          }
+          <app-pagination [meta]="a.meta" (pageChange)="auditPage.set($event)" />
+        } @else {
+          <app-state [loading]="auditRes.isLoading()" [error]="auditRes.error()" (retry)="auditRes.reload()" />
+        }
+      </section>
+    </div>
+  </div>
+</div>

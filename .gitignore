@@ -1,0 +1,16 @@
+# Dépendances et builds
+/node_modules
+/dist
+/out-tsc
+/.angular
+
+# Éditeurs / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+yarn-error.log*

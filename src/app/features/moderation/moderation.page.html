@@ -1,0 +1,91 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Modération</h1>
+      <p>
+        @if (view(); as v) {
+          {{ v.counts['all'] }} signalement(s) en attente · traités en {{ v.avg_handling_hours }} h en moyenne cette semaine
+        } @else {
+          Contenus signalés par les membres ou détectés automatiquement
+        }
+      </p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Type de contenu">
+      @for (t of types; track t.value) {
+        <button type="button" role="tab" [class.is-active]="type() === t.value" [attr.aria-selected]="type() === t.value" (click)="setType(t.value)">
+          {{ t.label }} · {{ view()?.counts?.[t.value] ?? 0 }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (view(); as v) {
+    <div class="split">
+      <section class="card" style="flex: 1 1 360px" aria-label="File d'attente">
+        @for (r of v.items; track r.id) {
+          <button type="button" class="list-row" [class.is-selected]="selected()?.id === r.id" (click)="selectedId.set(r.id)">
+            <app-status domain="report" [code]="r.type" variant="tag" />
+            <span class="cell-main grow" style="min-width: 0">
+              <span>{{ r.reason }}</span>
+              <span class="cell-sub ellipsis">{{ r.excerpt }}</span>
+            </span>
+            <span class="stack small muted" style="gap: 4px; align-items: flex-end; white-space: nowrap">
+              <span>{{ r.created_at | timeAgo }}</span>
+              <span class="mono">×{{ r.count }}</span>
+            </span>
+          </button>
+        } @empty {
+          <app-state [empty]="true" emptyText="File vide : rien à modérer." />
+        }
+      </section>
+
+      @if (selected(); as r) {
+        <section class="card" style="flex: 1 1 440px" aria-label="Contenu signalé">
+          <div class="card-section stack" style="gap: 6px">
+            <span class="mono small muted">{{ r.target_ref }}</span>
+            <h2 style="font-size: 18px; font-weight: 600">{{ r.reason }}</h2>
+            <span class="small muted">Signalé {{ r.count }} fois · par {{ r.reporters }}</span>
+          </div>
+
+          @if (r.context.length) {
+            <div class="card-section stack context" style="gap: 10px">
+              <span class="eyebrow">Contexte</span>
+              @for (m of r.context; track $index) {
+                <div class="bubble" [class.bubble--flagged]="m.flagged">
+                  <span class="bubble__meta">{{ m.author }} · {{ m.at | date: 'HH:mm' }}@if (m.flagged) { · contenu signalé }</span>
+                  {{ m.body }}
+                </div>
+              }
+            </div>
+          }
+
+          <div class="card-section stack" style="gap: 10px">
+            <span class="eyebrow">Auteur</span>
+            <div class="row" style="gap: 10px">
+              <app-avatar [name]="r.author.name" [size]="36" />
+              <span class="cell-main grow">
+                <a [routerLink]="['/users', r.author.id]" style="color: var(--ink); font-weight: 600">{{ r.author.name }}</a>
+                <span class="cell-sub">
+                  {{ r.author.rating_avg !== null ? (r.author.rating_avg | number: '1.1-1') + ' ★ · ' : '' }}{{ r.author.reports_30d }} signalement(s) en 30 j · {{ r.author.warnings }} avertissement(s)
+                </span>
+              </span>
+              @if (r.author.repeat) {
+                <span class="pill pill--amber">Récidive</span>
+              }
+            </div>
+          </div>
+
+          <div class="card-section toolbar">
+            <button type="button" class="btn" [disabled]="busy()" (click)="handle(r, 'dismiss')">Rejeter le signalement</button>
+            <button type="button" class="btn" [disabled]="busy()" (click)="handle(r, 'hide')">Masquer le contenu</button>
+            <button type="button" class="btn btn--danger-solid" [disabled]="busy()" (click)="handle(r, 'hide-and-suspend')">Masquer et suspendre 7 j</button>
+          </div>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="card">
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    </div>
+  }
+</div>

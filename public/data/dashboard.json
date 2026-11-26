@@ -1,0 +1,172 @@
+{
+  "success": true,
+  "data": {
+    "period": "30d",
+    "kpis": {
+      "active_users": {
+        "value": 4812,
+        "delta_pct": 6.2
+      },
+      "listings": {
+        "value": 1236,
+        "delta_pct": 11,
+        "shipments": 702,
+        "trips": 534
+      },
+      "deliveries_completed": {
+        "value": 948,
+        "delta_pct": 4.8,
+        "success_rate": 97.1
+      },
+      "disputes_open": {
+        "value": 7,
+        "delta": 2,
+        "avg_resolution_hours": 26
+      }
+    },
+    "daily": [
+      {
+        "date": "2026-11-13",
+        "completed": 28,
+        "disputed": 1
+      },
+      {
+        "date": "2026-11-14",
+        "completed": 31,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-15",
+        "completed": 26,
+        "disputed": 2
+      },
+      {
+        "date": "2026-11-16",
+        "completed": 35,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-17",
+        "completed": 40,
+        "disputed": 1
+      },
+      {
+        "date": "2026-11-18",
+        "completed": 22,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-19",
+        "completed": 18,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-20",
+        "completed": 33,
+        "disputed": 1
+      },
+      {
+        "date": "2026-11-21",
+        "completed": 37,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-22",
+        "completed": 29,
+        "disputed": 2
+      },
+      {
+        "date": "2026-11-23",
+        "completed": 42,
+        "disputed": 1
+      },
+      {
+        "date": "2026-11-24",
+        "completed": 45,
+        "disputed": 0
+      },
+      {
+        "date": "2026-11-25",
+        "completed": 30,
+        "disputed": 1
+      },
+      {
+        "date": "2026-11-26",
+        "completed": 24,
+        "disputed": 0
+      }
+    ],
+    "queue": {
+      "disputes": 7,
+      "disputes_oldest_at": "2026-11-24T10:00:00Z",
+      "reports": 12,
+      "late_deliveries": 3,
+      "accounts_to_review": 1
+    },
+    "activity": [
+      {
+        "type": "delivered",
+        "text": "Sophie L. a remis « Cadre photo » à Camille R.",
+        "ref": "#DLV-20481",
+        "at": "2026-11-26T11:20:00Z"
+      },
+      {
+        "type": "offer",
+        "text": "Karim B. propose 18 € pour « Livres anciens »",
+        "ref": "#OFR-77120",
+        "at": "2026-11-26T11:15:00Z"
+      },
+      {
+        "type": "dispute",
+        "text": "Litige ouvert : colis endommagé à l'arrivée",
+        "ref": "#DSP-0193",
+        "at": "2026-11-26T11:02:00Z"
+      },
+      {
+        "type": "trip",
+        "text": "Thomas N. publie Paris → Marseille (récurrent, chaque vendredi)",
+        "ref": "#TRP-5530",
+        "at": "2026-11-26T10:53:00Z"
+      },
+      {
+        "type": "user",
+        "text": "Nouvelle inscription : Inès D.",
+        "ref": "#USR-1005",
+        "at": "2026-11-26T10:36:00Z"
+      },
+      {
+        "type": "report",
+        "text": "Message signalé dans une conversation",
+        "ref": "#MSG-90312",
+        "at": "2026-11-26T10:24:00Z"
+      }
+    ],
+    "top_routes": [
+      {
+        "from": "Paris",
+        "to": "Lyon",
+        "count": 184
+      },
+      {
+        "from": "Paris",
+        "to": "Marseille",
+        "count": 142
+      },
+      {
+        "from": "Lyon",
+        "to": "Marseille",
+        "count": 97
+      },
+      {
+        "from": "Lille",
+        "to": "Paris",
+        "count": 81
+      },
+      {
+        "from": "Bordeaux",
+        "to": "Toulouse",
+        "count": 63
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+<div class="page">
+  <nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <a routerLink="/disputes">Litiges</a><span>/</span><span class="mono" style="color: var(--ink)">{{ +id() | ref: 'DSP' }}</span>
+  </nav>
+
+  @if (dispute(); as d) {
+    <section class="card card--pad row dispute-head" style="gap: 16px; flex-wrap: wrap" [class.dispute-head--closed]="isClosed()">
+      <div class="stack grow" style="gap: 6px; flex-basis: 360px">
+        <div class="row" style="gap: 10px; flex-wrap: wrap">
+          <h1 style="font-size: 22px; font-weight: 600">{{ d.title }}</h1>
+          <app-status domain="dispute" [code]="d.status" />
+          @if (d.priority === 'high') {
+            <span class="pill pill--amber">Priorité haute</span>
+          }
+        </div>
+        <span class="muted">
+          {{ d.delivery.title }} · {{ d.delivery.route }} · <span class="mono">{{ d.delivery.id | ref: 'DLV' }}</span> ·
+          ouvert par {{ d.opened_by === 'sender' ? "l'expéditeur" : 'le transporteur' }} {{ d.opened_at | timeAgo }}
+        </span>
+      </div>
+      <div class="row small muted">
+        Assigné à
+        @if (d.assignee; as a) {
+          <span class="assignee"><app-avatar [name]="a.name" [size]="22" [dark]="true" />{{ a.name }}</span>
+        } @else {
+          <button type="button" class="btn btn--sm" [disabled]="busy()" (click)="assignToMe()">Me l'assigner</button>
+        }
+      </div>
+    </section>
+
+    <div class="split">
+      <div class="stack" style="flex: 2 1 520px; gap: 16px">
+        <!-- Versions des parties -->
+        <div class="split">
+          @for (p of d.parties; track p.role) {
+            <div class="card card--pad stack" style="flex: 1 1 240px; gap: 10px">
+              <span class="eyebrow" style="font-size: 11px">{{ p.role === 'sender' ? 'Expéditeur' : 'Transporteur' }}{{ p.role === d.opened_by ? ' · plaignant' : '' }}</span>
+              <span class="row" style="gap: 10px">
+                <app-avatar [name]="p.user.name" [size]="36" />
+                <span class="cell-main">
+                  <a [routerLink]="['/users', p.user.id]" style="color: var(--ink); font-weight: 600">{{ p.user.name }}</a>
+                  <span class="cell-sub">{{ p.meta }}</span>
+                </span>
+              </span>
+              <p class="quote">« {{ p.claim }} »</p>
+            </div>
+          }
+        </div>
+
+        <!-- Pièces jointes -->
+        <section class="card card--pad stack">
+          <h2 class="card-title">Pièces jointes · {{ d.attachments.length }}</h2>
+          @if (d.attachments.length) {
+            <div class="grid-auto" style="--min: 120px; gap: 10px">
+              @for (f of d.attachments; track f.id) {
+                <figure class="thumb">
+                  @if (f.url) {
+                    <a [href]="f.url" target="_blank" rel="noopener"><img [src]="f.url" [alt]="f.label" /></a>
+                  } @else {
+                    <span class="thumb__ph"><app-icon name="image" [size]="22" /></span>
+                  }
+                  <figcaption class="small muted">{{ f.label }}</figcaption>
+                </figure>
+              }
+            </div>
+          } @else {
+            <span class="muted small">Aucune pièce jointe.</span>
+          }
+        </section>
+
+        <!-- Chronologie -->
+        <section class="card card--pad">
+          <h2 class="card-title" style="margin-bottom: 14px">Chronologie</h2>
+          <div class="timeline">
+            @for (e of d.events; track $index) {
+              <div class="timeline__item">
+                <span class="mono small muted" style="width: 92px; flex-shrink: 0; padding-top: 1px">{{ e.at | date: 'dd/MM HH:mm' }}</span>
+                <span class="timeline__rail">
+                  <span class="timeline__dot" [class]="'timeline__dot dot--' + e.tone"></span>
+                  <span class="timeline__line"></span>
+                </span>
+                <span class="timeline__body small">{{ e.text }}</span>
+              </div>
+            }
+          </div>
+        </section>
+      </div>
+
+      <!-- Décision -->
+      <aside class="card card--pad stack" style="flex: 1 1 320px; gap: 14px" aria-label="Décision">
+        <h2 class="card-title">Décision</h2>
+
+        @if (d.resolution; as r) {
+          <div class="alert alert--info" style="flex-direction: column; gap: 6px">
+            <strong style="color: var(--ink)">{{ outcomeLabel(r.outcome) }}</strong>
+            <span>Remboursé : <span class="mono">{{ r.refund_amount | currency: 'EUR' }}</span></span>
+            <span>« {{ r.message }} »</span>
+            <span class="small">Par {{ r.resolved_by }} le {{ r.resolved_at | date: 'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+        } @else {
+          <fieldset class="stack" style="margin: 0; padding: 0; border: 0; gap: 8px">
+            <legend class="muted small" style="margin-bottom: 8px">Issue du litige</legend>
+            @for (o of outcomes; track o.value) {
+              <label class="choice" [class.is-on]="outcome() === o.value">
+                <input type="radio" name="outcome" [value]="o.value" [checked]="outcome() === o.value" (change)="pickOutcome(o.value)" />
+                <span class="cell-main">
+                  <span>{{ o.label }}</span>
+                  <span class="cell-sub">{{ o.hint }}</span>
+                </span>
+              </label>
+            }
+          </fieldset>
+
+          <label class="field">
+            Montant remboursé (sur {{ d.delivery.amount | currency: 'EUR' }})
+            <input class="input mono" type="number" min="0" [max]="d.delivery.amount" step="0.5" [value]="refund()" (input)="refund.set(+text($event))" />
+          </label>
+
+          <label class="field">
+            Message aux deux parties
+            <textarea class="textarea" rows="4" [value]="message()" (input)="message.set(text($event))" placeholder="Expliquez la décision retenue…"></textarea>
+          </label>
+
+          <label class="checkbox">
+            <input type="checkbox" [checked]="warnCarrier()" (change)="warnCarrier.set(!warnCarrier())" />
+            Avertir le transporteur
+          </label>
+
+          <button type="button" class="btn btn--primary" style="height: 42px" [disabled]="busy()" (click)="resolve()">Clôturer le litige</button>
+          <button type="button" class="btn" [disabled]="busy()" (click)="requestInfo()">Demander des précisions</button>
+        }
+      </aside>
+    </div>
+  } @else {
+    <div class="card">
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    </div>
+  }
+</div>

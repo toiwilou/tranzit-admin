@@ -1,0 +1,86 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Livraisons</h1>
+      <p>Créées à l'acceptation d'une offre · validées par code de prise en charge puis code de remise</p>
+    </div>
+    <button type="button" class="btn" (click)="exportCsv()" [disabled]="!view()?.items?.length">
+      <app-icon name="download" [size]="15" />Exporter CSV
+    </button>
+  </div>
+
+  <div class="grid-auto" style="--min: 150px" role="tablist" aria-label="Filtrer par statut">
+    @for (c of cards; track c.value) {
+      <button type="button" role="tab" class="card kpi state-card" [class.is-current]="filter() === c.value" [attr.aria-selected]="filter() === c.value" (click)="setFilter(c.value)">
+        <span class="row kpi__label"><span [class]="'dot dot--' + c.tone"></span>{{ c.label }}</span>
+        <span class="kpi__value" style="font-size: 22px">{{ (view()?.counts?.[c.value] ?? 0) | number }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="toolbar">
+    <label class="search">
+      <app-icon name="search" [size]="15" />
+      <input type="search" placeholder="Colis, ville, membre ou n° de livraison" (input)="setSearch($event)" aria-label="Rechercher une livraison" />
+    </label>
+  </div>
+
+  <section class="card">
+    @if (view(); as v) {
+      @if (v.items.length) {
+        <div class="table-wrap">
+          <table class="table" style="min-width: 920px">
+            <thead>
+              <tr>
+                <th>Livraison</th>
+                <th>Expéditeur → Transporteur</th>
+                <th style="width: 260px">Progression</th>
+                <th>Échéance</th>
+                <th class="right">Montant</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (d of v.items; track d.id) {
+                <tr>
+                  <td>
+                    <span class="cell-main">
+                      <span>{{ d.shipment.title }} · {{ d.route }}</span>
+                      <span class="cell-sub mono">{{ d.id | ref: 'DLV' }}</span>
+                    </span>
+                  </td>
+                  <td class="small">
+                    <a [routerLink]="['/users', d.sender.id]">{{ d.sender.name }}</a> →
+                    <a [routerLink]="['/users', d.carrier.id]">{{ d.carrier.name }}</a>
+                  </td>
+                  <td>
+                    <span class="row" style="gap: 4px">
+                      @for (s of steps; track $index) {
+                        <span class="step" [title]="s" [style.background]="$index < d.step ? stepColor(d) : null"></span>
+                      }
+                    </span>
+                    <span class="cell-sub" style="display: block; margin-top: 5px">{{ stepLabel(d) }}</span>
+                  </td>
+                  <td class="mono small nowrap">{{ d.due_at | date: 'EEE dd/MM HH:mm' }}</td>
+                  <td class="mono small right">{{ d.amount | currency: 'EUR' }}</td>
+                  <td>
+                    @if (d.status === 'disputed') {
+                      <a routerLink="/disputes" [queryParams]="{ q: d.id }"><app-status domain="delivery" [code]="d.status" /></a>
+                    } @else {
+                      <app-status domain="delivery" [code]="d.status" />
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination [meta]="v.meta" (pageChange)="page.set($event)" />
+      } @else {
+        <app-state [empty]="true" emptyText="Aucune livraison pour ce filtre." />
+      }
+    } @else {
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    }
+  </section>
+</div>

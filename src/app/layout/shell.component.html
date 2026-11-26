@@ -1,0 +1,40 @@
+<div class="shell" [class.menu-open]="menuOpen()">
+  <aside class="shell__side">
+    <app-sidebar (navigate)="menuOpen.set(false)" />
+  </aside>
+  <button type="button" class="shell__backdrop" aria-label="Fermer le menu" (click)="menuOpen.set(false)"></button>
+
+  <div class="shell__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn topbar__menu" aria-label="Ouvrir le menu" (click)="menuOpen.set(true)">
+        <app-icon name="menu" />
+      </button>
+
+      <form class="search topbar__search" role="search" (submit)="search($event, q)">
+        <app-icon name="search" [size]="16" />
+        <input #q type="search" placeholder="Rechercher un membre (nom, e-mail, téléphone)…" aria-label="Recherche globale" />
+      </form>
+
+      <span class="grow"></span>
+
+      @if (mock) {
+        <span class="env env--mock" title="environment.useMock = true : données lues dans public/data/*.json">
+          <span class="dot dot--amber"></span>Mode démo · JSON
+        </span>
+      } @else {
+        <span class="env" title="environment.useMock = false">
+          <span class="dot dot--green"></span>API connectée
+        </span>
+      }
+
+      <button type="button" class="icon-btn" aria-label="Notifications">
+        <app-icon name="bell" />
+        <span class="topbar__ping"></span>
+      </button>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+  </div>
+</div>

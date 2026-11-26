@@ -1,0 +1,298 @@
+{
+  "success": true,
+  "data": {
+    "counts": {
+      "open": 7,
+      "in_review": 2,
+      "resolved": 41
+    },
+    "items": [
+      {
+        "id": 193,
+        "title": "Colis endommagé à l'arrivée",
+        "priority": "high",
+        "status": "open",
+        "opened_at": "2026-11-25T10:20:00Z",
+        "opened_by": "sender",
+        "delivery": {
+          "id": 20470,
+          "title": "Carton de vaisselle",
+          "route": "Lyon → Marseille",
+          "amount": 21
+        },
+        "assignee": {
+          "id": 1007,
+          "name": "Nadia K."
+        },
+        "parties": [
+          {
+            "role": "sender",
+            "user": {
+              "id": 1015,
+              "name": "Lucas M.",
+              "rating_avg": 4.7,
+              "initials": "LM"
+            },
+            "meta": "4,7 ★ · 12 envois · 0 litige",
+            "claim": "Trois assiettes cassées à l'ouverture. Le carton était intact au départ, j'ai les photos."
+          },
+          {
+            "role": "carrier",
+            "user": {
+              "id": 1006,
+              "name": "Julien M.",
+              "rating_avg": 3.1,
+              "initials": "JM"
+            },
+            "meta": "3,1 ★ · 22 livraisons · 2 litiges",
+            "claim": "Le carton n'avait pas de calage. Je l'ai transporté à plat dans le coffre sans choc."
+          }
+        ],
+        "attachments": [
+          {
+            "id": 1,
+            "label": "Prise en charge 1",
+            "url": null
+          },
+          {
+            "id": 2,
+            "label": "Prise en charge 2",
+            "url": null
+          },
+          {
+            "id": 3,
+            "label": "Ouverture 1",
+            "url": null
+          },
+          {
+            "id": 4,
+            "label": "Ouverture 2",
+            "url": null
+          }
+        ],
+        "events": [
+          {
+            "at": "2026-11-24T08:02:00Z",
+            "text": "Offre acceptée à 21,00 € · livraison créée",
+            "tone": "gray"
+          },
+          {
+            "at": "2026-11-24T09:15:00Z",
+            "text": "Code de prise en charge validé à Lyon",
+            "tone": "green"
+          },
+          {
+            "at": "2026-11-24T18:47:00Z",
+            "text": "Code de remise validé à Marseille",
+            "tone": "green"
+          },
+          {
+            "at": "2026-11-25T10:20:00Z",
+            "text": "Lucas M. ouvre un litige « colis endommagé » avec 2 photos",
+            "tone": "red"
+          },
+          {
+            "at": "2026-11-25T14:05:00Z",
+            "text": "Julien M. répond et conteste la responsabilité",
+            "tone": "amber"
+          },
+          {
+            "at": "2026-11-26T09:30:00Z",
+            "text": "Litige assigné à Nadia K.",
+            "tone": "blue"
+          }
+        ],
+        "resolution": null
+      },
+      {
+        "id": 192,
+        "title": "Colis non remis au destinataire",
+        "priority": "high",
+        "status": "open",
+        "opened_at": "2026-11-25T08:00:00Z",
+        "opened_by": "sender",
+        "delivery": {
+          "id": 20437,
+          "title": "Livres anciens",
+          "route": "Paris → Lyon",
+          "amount": 20
+        },
+        "assignee": null,
+        "parties": [
+          {
+            "role": "sender",
+            "user": {
+              "id": 1004,
+              "name": "Camille R.",
+              "rating_avg": 5.0,
+              "initials": "CR"
+            },
+            "meta": "5,0 ★ · 6 envois · 0 litige",
+            "claim": "Le transporteur ne répond plus depuis hier soir et le code de remise n'a pas été saisi."
+          },
+          {
+            "role": "carrier",
+            "user": {
+              "id": 1002,
+              "name": "Karim B.",
+              "rating_avg": 4.8,
+              "initials": "KB"
+            },
+            "meta": "4,8 ★ · 41 livraisons · 0 litige",
+            "claim": "Le destinataire était absent, je repasse demain matin."
+          }
+        ],
+        "attachments": [],
+        "events": [
+          {
+            "at": "2026-11-24T08:30:00Z",
+            "text": "Code de prise en charge validé à Paris",
+            "tone": "green"
+          },
+          {
+            "at": "2026-11-25T08:00:00Z",
+            "text": "Camille R. ouvre un litige « non remis »",
+            "tone": "red"
+          }
+        ],
+        "resolution": null
+      },
+      {
+        "id": 190,
+        "title": "Montant demandé supérieur au prix convenu",
+        "priority": "normal",
+        "status": "in_review",
+        "opened_at": "2026-11-23T19:40:00Z",
+        "opened_by": "sender",
+        "delivery": {
+          "id": 20488,
+          "title": "Écran 27 pouces",
+          "route": "Lille → Paris",
+          "amount": 26
+        },
+        "assignee": {
+          "id": 1008,
+          "name": "Lucas P."
+        },
+        "parties": [
+          {
+            "role": "sender",
+            "user": {
+              "id": 1014,
+              "name": "Chloé M.",
+              "rating_avg": 4.9,
+              "initials": "CM"
+            },
+            "meta": "4,9 ★ · 23 envois · 0 litige",
+            "claim": "Le transporteur m'a demandé 10 € de plus pour l'essence à la prise en charge."
+          },
+          {
+            "role": "carrier",
+            "user": {
+              "id": 1010,
+              "name": "Léa G.",
+              "rating_avg": 4.6,
+              "initials": "LG"
+            },
+            "meta": "4,6 ★ · 18 livraisons · 1 litige",
+            "claim": "Il y avait un détour non prévu de 40 km."
+          }
+        ],
+        "attachments": [
+          {
+            "id": 5,
+            "label": "Capture conversation",
+            "url": null
+          }
+        ],
+        "events": [
+          {
+            "at": "2026-11-23T19:40:00Z",
+            "text": "Chloé M. ouvre un litige « montant »",
+            "tone": "red"
+          },
+          {
+            "at": "2026-11-24T09:00:00Z",
+            "text": "Litige assigné à Lucas P.",
+            "tone": "blue"
+          }
+        ],
+        "resolution": null
+      },
+      {
+        "id": 188,
+        "title": "Colis abîmé (coin enfoncé)",
+        "priority": "normal",
+        "status": "resolved",
+        "opened_at": "2026-11-20T11:00:00Z",
+        "opened_by": "sender",
+        "delivery": {
+          "id": 20430,
+          "title": "Machine à café",
+          "route": "Paris → Rennes",
+          "amount": 22
+        },
+        "assignee": {
+          "id": 1007,
+          "name": "Nadia K."
+        },
+        "parties": [
+          {
+            "role": "sender",
+            "user": {
+              "id": 1018,
+              "name": "Manon L.",
+              "rating_avg": 4.3,
+              "initials": "ML"
+            },
+            "meta": "4,3 ★ · 7 envois · 1 litige",
+            "claim": "Le carton est arrivé enfoncé, la machine fonctionne mais la façade est rayée."
+          },
+          {
+            "role": "carrier",
+            "user": {
+              "id": 1001,
+              "name": "Sophie L.",
+              "rating_avg": 4.9,
+              "initials": "SL"
+            },
+            "meta": "4,9 ★ · 64 livraisons · 1 litige",
+            "claim": "Le carton était déjà enfoncé au départ, je l'ai signalé dans le chat."
+          }
+        ],
+        "attachments": [
+          {
+            "id": 6,
+            "label": "Arrivée",
+            "url": null
+          }
+        ],
+        "events": [
+          {
+            "at": "2026-11-20T11:00:00Z",
+            "text": "Manon L. ouvre un litige « colis endommagé »",
+            "tone": "red"
+          },
+          {
+            "at": "2026-11-24T16:20:00Z",
+            "text": "Clôturé : partage des responsabilités, 11,00 € remboursés",
+            "tone": "green"
+          }
+        ],
+        "resolution": {
+          "outcome": "shared",
+          "refund_amount": 11,
+          "message": "Partage à 50 %.",
+          "resolved_by": "Nadia K.",
+          "resolved_at": "2026-11-24T16:20:00Z"
+        }
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "per_page": 10,
+      "total": 4,
+      "last_page": 1
+    }
+  }
+}

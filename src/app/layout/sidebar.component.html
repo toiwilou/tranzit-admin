@@ -1,0 +1,43 @@
+<nav class="side" aria-label="Navigation de l'administration">
+  <a routerLink="/dashboard" class="brand" (click)="navigate.emit()">
+    <span class="brand__logo"><img src="images/logo.png" alt="" /></span>
+    <span class="brand__text">
+      <strong>TranZit</strong>
+      <small>BACK-OFFICE</small>
+    </span>
+  </a>
+
+  @for (group of groups; track group.label) {
+    <div class="group">
+      <span class="group__label">{{ group.label }}</span>
+      @for (item of group.items; track item.link) {
+        <a
+          class="link"
+          [routerLink]="item.link"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+          (click)="navigate.emit()"
+        >
+          <app-icon [name]="item.icon" />
+          <span class="grow">{{ item.label }}</span>
+          @if (badgeOf(item); as count) {
+            <span class="badge" [class.badge--alert]="item.badge === 'disputes'">{{ count }}</span>
+          }
+        </a>
+      }
+    </div>
+  }
+
+  @if (user(); as u) {
+    <div class="me">
+      <app-avatar [name]="u.firstname + ' ' + u.lastname" [src]="u.picture" [size]="34" [dark]="true" />
+      <span class="me__text">
+        <strong>{{ displayName() }}</strong>
+        <small>{{ roleLabel() }}</small>
+      </span>
+      <button type="button" class="me__logout" (click)="logout()" aria-label="Se déconnecter" title="Se déconnecter">
+        <app-icon name="logout" [size]="17" />
+      </button>
+    </div>
+  }
+</nav>

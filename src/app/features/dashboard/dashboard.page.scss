@@ -1,0 +1,57 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.legend {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.legend--green {
+  background: var(--green);
+}
+.legend--red {
+  background: var(--red);
+}
+
+.bars {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(to top, transparent 0, transparent 54px, var(--soft) 54px, var(--soft) 55px);
+}
+.bars__col {
+  flex: 1 1 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+}
+.bars__done {
+  display: block;
+  border-radius: 3px 3px 0 0;
+  background: var(--green);
+  transition: height 0.3s ease;
+}
+.bars__dispute {
+  display: block;
+  min-height: 3px;
+  border-radius: 2px;
+  background: var(--red);
+}
+.bars__labels {
+  display: flex;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.bars__labels span {
+  flex: 1 1 0;
+  text-align: center;
+}

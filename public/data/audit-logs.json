@@ -1,0 +1,97 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "id": 500,
+        "at": "2026-11-26T09:30:00Z",
+        "actor": "Nadia K.",
+        "action": "Assigne le litige à elle-même",
+        "ref": "#DSP-0193"
+      },
+      {
+        "id": 499,
+        "at": "2026-11-26T08:12:00Z",
+        "actor": "Lucas P.",
+        "action": "Masque un message et avertit l'auteur",
+        "ref": "#MSG-90288"
+      },
+      {
+        "id": 498,
+        "at": "2026-11-25T17:44:00Z",
+        "actor": "Lucas P.",
+        "action": "Suspend un compte pour 7 jours",
+        "ref": "#USR-1006"
+      },
+      {
+        "id": 497,
+        "at": "2026-11-25T11:03:00Z",
+        "actor": "Amine B.",
+        "action": "Passe la validité des offres de 72 h à 48 h",
+        "ref": "settings"
+      },
+      {
+        "id": 496,
+        "at": "2026-11-24T16:20:00Z",
+        "actor": "Nadia K.",
+        "action": "Clôture un litige : partage des responsabilités",
+        "ref": "#DSP-0188"
+      },
+      {
+        "id": 495,
+        "at": "2026-11-24T09:00:00Z",
+        "actor": "Nadia K.",
+        "action": "Assigne le litige à Lucas P.",
+        "ref": "#DSP-0190"
+      },
+      {
+        "id": 494,
+        "at": "2026-11-23T15:10:00Z",
+        "actor": "Lucas P.",
+        "action": "Rejette un signalement",
+        "ref": "#REV-3290"
+      },
+      {
+        "id": 493,
+        "at": "2026-11-22T10:00:00Z",
+        "actor": "Amine B.",
+        "action": "Invite Sarah Renaud (lecture seule)",
+        "ref": "team"
+      },
+      {
+        "id": 492,
+        "at": "2026-11-21T18:30:00Z",
+        "actor": "Lucas P.",
+        "action": "Masque une annonce (objet interdit)",
+        "ref": "#PCL-8611"
+      },
+      {
+        "id": 491,
+        "at": "2026-11-20T10:00:00Z",
+        "actor": "Nadia K.",
+        "action": "Bannit un compte",
+        "ref": "#USR-1009"
+      },
+      {
+        "id": 490,
+        "at": "2026-11-19T08:45:00Z",
+        "actor": "Lucas P.",
+        "action": "Avertit un membre",
+        "ref": "#USR-1021"
+      },
+      {
+        "id": 489,
+        "at": "2026-11-18T14:00:00Z",
+        "actor": "Amine B.",
+        "action": "Active « téléphone vérifié obligatoire »",
+        "ref": "settings"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "per_page": 5,
+      "total": 12,
+      "last_page": 3
+    }
+  }
+}

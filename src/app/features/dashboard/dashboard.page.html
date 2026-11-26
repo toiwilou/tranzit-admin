@@ -1,0 +1,148 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Tableau de bord</h1>
+      <p>{{ today | date: 'EEEE d MMMM y' }} · données en temps réel (UTC)</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Période">
+      @for (p of periods; track p.key) {
+        <button type="button" role="tab" [class.is-active]="period() === p.key" [attr.aria-selected]="period() === p.key" (click)="period.set(p.key)">
+          {{ p.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (view(); as d) {
+    <!-- Indicateurs -->
+    <section class="grid-auto" style="--min: 200px" aria-label="Indicateurs clés">
+      <div class="card kpi">
+        <span class="kpi__label">Membres actifs</span>
+        <span class="kpi__value">{{ d.kpis.active_users.value | number }}</span>
+        <span class="kpi__sub"><span class="delta">+{{ d.kpis.active_users.delta_pct | number: '1.0-1' }} %</span>vs période précédente</span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi__label">Annonces publiées</span>
+        <span class="kpi__value">{{ d.kpis.listings.value | number }}</span>
+        <span class="kpi__sub">
+          <span class="delta">+{{ d.kpis.listings.delta_pct | number: '1.0-1' }} %</span>
+          {{ d.kpis.listings.shipments | number }} colis · {{ d.kpis.listings.trips | number }} trajets
+        </span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi__label">Livraisons terminées</span>
+        <span class="kpi__value">{{ d.kpis.deliveries_completed.value | number }}</span>
+        <span class="kpi__sub">
+          <span class="delta">+{{ d.kpis.deliveries_completed.delta_pct | number: '1.0-1' }} %</span>
+          taux de réussite {{ d.kpis.deliveries_completed.success_rate | number: '1.1-1' }} %
+        </span>
+      </div>
+      <div class="card kpi">
+        <span class="kpi__label">Litiges ouverts</span>
+        <span class="kpi__value">{{ d.kpis.disputes_open.value }}</span>
+        <span class="kpi__sub">
+          <span class="delta delta--bad">+{{ d.kpis.disputes_open.delta }}</span>
+          délai moyen {{ d.kpis.disputes_open.avg_resolution_hours }} h
+        </span>
+      </div>
+    </section>
+
+    <div class="split">
+      <!-- Graphique -->
+      <section class="card card--pad chart" style="flex: 2 1 520px">
+        <div class="row" style="justify-content: space-between; flex-wrap: wrap">
+          <div>
+            <h2 class="card-title">Livraisons par jour</h2>
+            <span class="muted small">14 derniers jours · terminées et en litige</span>
+          </div>
+          <span class="row small muted" style="gap: 14px">
+            <span class="row" style="gap: 6px"><span class="legend legend--green"></span>Terminées</span>
+            <span class="row" style="gap: 6px"><span class="legend legend--red"></span>Litiges</span>
+          </span>
+        </div>
+        <div class="bars" role="img" aria-label="Histogramme des livraisons par jour">
+          @for (day of d.daily; track day.date) {
+            <div class="bars__col" [title]="(day.date | date: 'd MMM') + ' : ' + day.completed + ' terminées, ' + day.disputed + ' litige(s)'">
+              @if (day.disputed) {
+                <span class="bars__dispute" [style.height.%]="(day.disputed / maxDaily()) * 100"></span>
+              }
+              <span class="bars__done" [style.height.%]="(day.completed / maxDaily()) * 100"></span>
+            </div>
+          }
+        </div>
+        <div class="bars__labels mono">
+          @for (day of d.daily; track day.date) {
+            <span>{{ day.date | date: 'dd' }}</span>
+          }
+        </div>
+      </section>
+
+      <!-- À traiter -->
+      <section class="card" style="flex: 1 1 320px">
+        <div class="card-head">
+          <h2>À traiter</h2>
+          <span class="pill pill--red mono">{{ d.queue.disputes + d.queue.reports + d.queue.late_deliveries + d.queue.accounts_to_review }}</span>
+        </div>
+        <a class="list-row" routerLink="/disputes">
+          <span class="dot dot--red"></span>
+          <span class="cell-main grow"><span>Litiges à arbitrer</span><span class="cell-sub">Le plus ancien : {{ d.queue.disputes_oldest_at | timeAgo }}</span></span>
+          <span class="mono"><strong>{{ d.queue.disputes }}</strong></span>
+          <app-icon name="chevronRight" [size]="16" class="muted" />
+        </a>
+        <a class="list-row" routerLink="/moderation">
+          <span class="dot dot--amber"></span>
+          <span class="cell-main grow"><span>Signalements à modérer</span><span class="cell-sub">Annonces, messages, avis</span></span>
+          <span class="mono"><strong>{{ d.queue.reports }}</strong></span>
+          <app-icon name="chevronRight" [size]="16" class="muted" />
+        </a>
+        <a class="list-row" routerLink="/deliveries" [queryParams]="{ status: 'late' }">
+          <span class="dot dot--amber"></span>
+          <span class="cell-main grow"><span>Livraisons en retard</span><span class="cell-sub">Code de remise non saisi à J+1</span></span>
+          <span class="mono"><strong>{{ d.queue.late_deliveries }}</strong></span>
+          <app-icon name="chevronRight" [size]="16" class="muted" />
+        </a>
+        <a class="list-row" routerLink="/users" [queryParams]="{ status: 'unverified' }">
+          <span class="dot dot--blue"></span>
+          <span class="cell-main grow"><span>Comptes à vérifier</span><span class="cell-sub">Téléphone non confirmé, activité élevée</span></span>
+          <span class="mono"><strong>{{ d.queue.accounts_to_review }}</strong></span>
+          <app-icon name="chevronRight" [size]="16" class="muted" />
+        </a>
+      </section>
+    </div>
+
+    <div class="split">
+      <!-- Activité -->
+      <section class="card" style="flex: 3 1 520px">
+        <div class="card-head">
+          <h2>Activité récente</h2>
+          <a routerLink="/deliveries" class="small">Tout voir</a>
+        </div>
+        @for (a of d.activity; track a.ref) {
+          <div class="list-row">
+            <app-status domain="activity" [code]="a.type" variant="tag" />
+            <span class="grow">{{ a.text }} <span class="mono small muted">{{ a.ref }}</span></span>
+            <span class="small muted nowrap">{{ a.at | timeAgo }}</span>
+          </div>
+        }
+      </section>
+
+      <!-- Axes -->
+      <section class="card card--pad stack" style="flex: 2 1 320px">
+        <h2 class="card-title">Axes les plus actifs</h2>
+        @for (r of d.top_routes; track r.from + r.to) {
+          <div class="stack" style="gap: 6px">
+            <span class="row" style="justify-content: space-between">
+              <span style="font-weight: 500">{{ r.from }} → {{ r.to }}</span>
+              <span class="mono small muted">{{ r.count }} livraisons</span>
+            </span>
+            <span class="meter"><span [style.width.%]="(r.count / maxRoute()) * 100"></span></span>
+          </div>
+        }
+      </section>
+    </div>
+  } @else {
+    <div class="card">
+      <app-state [loading]="data.isLoading()" [error]="data.error()" (retry)="data.reload()" />
+    </div>
+  }
+</div>

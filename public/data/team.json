@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1007,
+      "name": "Nadia Kessler",
+      "email": "nadia.k@tranzit.app",
+      "role": "super_admin",
+      "last_seen_at": "2026-11-26T11:20:00Z"
+    },
+    {
+      "id": 1008,
+      "name": "Lucas Petit",
+      "email": "lucas.p@tranzit.app",
+      "role": "moderator",
+      "last_seen_at": "2026-11-26T09:20:00Z"
+    },
+    {
+      "id": 1017,
+      "name": "Amine Bouaziz",
+      "email": "amine.b@tranzit.app",
+      "role": "admin",
+      "last_seen_at": "2026-11-25T17:00:00Z"
+    },
+    {
+      "id": 1016,
+      "name": "Sarah Renaud",
+      "email": "sarah.r@tranzit.app",
+      "role": "readonly",
+      "last_seen_at": "2026-11-21T10:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Offres et négociations</h1>
+      <p>Une offre relie un trajet et un colis · les deux parties peuvent proposer et contre-proposer</p>
+    </div>
+    <label class="search" style="flex: 0 1 300px">
+      <app-icon name="search" [size]="15" />
+      <input type="search" placeholder="Colis, ville ou membre" [value]="search()" (input)="setSearch($event)" aria-label="Rechercher une offre" />
+    </label>
+  </div>
+
+  @if (view(); as v) {
+    <div class="grid-auto" style="--min: 170px">
+      <div class="card kpi"><span class="kpi__label">Négociations ouvertes</span><span class="kpi__value" style="font-size: 22px">{{ v.stats.open | number }}</span></div>
+      <div class="card kpi"><span class="kpi__label">Taux d'acceptation</span><span class="kpi__value" style="font-size: 22px">{{ v.stats.acceptance_rate }} %</span></div>
+      <div class="card kpi"><span class="kpi__label">Écart moyen budget / final</span><span class="kpi__value" style="font-size: 22px">{{ v.stats.avg_gap_pct }} %</span></div>
+      <div class="card kpi"><span class="kpi__label">Tours moyens</span><span class="kpi__value" style="font-size: 22px">{{ v.stats.avg_rounds | number: '1.1-1' }}</span></div>
+    </div>
+
+    <div class="split">
+      <section class="card" style="flex: 1 1 380px">
+        <div class="chips" style="padding: 12px; border-bottom: 1px solid var(--divider)">
+          @for (c of chips; track c.value) {
+            <button type="button" class="chip" [class.is-active]="status() === c.value" (click)="setStatus(c.value)">{{ c.label }}</button>
+          }
+        </div>
+        @for (o of v.items; track o.id) {
+          <button type="button" class="list-row" [class.is-selected]="selected()?.id === o.id" (click)="selectedId.set(o.id)">
+            <span class="cell-main grow">
+              <span>{{ o.shipment.title }} <span class="muted" style="font-weight: 400">· {{ o.route }}</span></span>
+              <span class="cell-sub">{{ o.sender.name }} ↔ {{ o.carrier.name }} · <span class="mono">{{ o.id | ref: 'OFR' }}</span></span>
+            </span>
+            <span class="stack" style="gap: 4px; align-items: flex-end">
+              <span class="mono" style="font-weight: 600">{{ o.price | currency: 'EUR' }}</span>
+              <app-status domain="offer" [code]="o.status" />
+            </span>
+          </button>
+        } @empty {
+          <app-state [empty]="true" emptyText="Aucune offre pour ce filtre." />
+        }
+        @if (v.meta.last_page > 1) {
+          <app-pagination [meta]="v.meta" (pageChange)="page.set($event)" />
+        }
+      </section>
+
+      @if (selected(); as o) {
+        <section class="card" style="flex: 1 1 420px">
+          <div class="card-section stack" style="gap: 6px">
+            <span class="mono small muted">{{ o.id | ref: 'OFR' }} · colis {{ o.shipment.id | ref: 'PCL' }} × trajet {{ o.trip_id | ref: 'TRP' }}</span>
+            <h2 style="font-size: 18px; font-weight: 600">{{ o.shipment.title }} · {{ o.route }}</h2>
+            <div class="row" style="gap: 10px; flex-wrap: wrap; margin-top: 6px">
+              <a class="party" [routerLink]="['/users', o.sender.id]">
+                <span class="eyebrow" style="font-size: 11px">Expéditeur</span>
+                {{ o.sender.name }} · {{ o.sender.rating_avg ?? '—' }} ★
+              </a>
+              <a class="party" [routerLink]="['/users', o.carrier.id]">
+                <span class="eyebrow" style="font-size: 11px">Transporteur</span>
+                {{ o.carrier.name }} · {{ o.carrier.rating_avg ?? '—' }} ★
+              </a>
+            </div>
+          </div>
+
+          <div class="card-section">
+            <span class="eyebrow" style="display: block; margin-bottom: 12px">Historique de la négociation</span>
+            <div class="timeline">
+              @for (h of o.history; track $index) {
+                <div class="timeline__item">
+                  <span class="timeline__rail">
+                    <span class="timeline__dot" [style.background]="'#fff'" [style.border]="'3px solid ' + tone(o, $index)" style="width: 12px; height: 12px"></span>
+                    <span class="timeline__line"></span>
+                  </span>
+                  <span class="timeline__body">
+                    <span class="row" style="justify-content: space-between">
+                      <span><strong>{{ partyName(o, h.by) }}</strong> {{ actions[h.action] }}</span>
+                      <span class="mono" style="font-weight: 600">{{ h.price | currency: 'EUR' }}</span>
+                    </span>
+                    <span class="small muted">{{ h.at | date: 'dd/MM HH:mm' }}</span>
+                  </span>
+                </div>
+              }
+            </div>
+
+            @if (o.status === 'pending' || o.status === 'countered') {
+              <div class="alert alert--amber">
+                <span>
+                  En attente de <strong>{{ partyName(o, o.last_proposed_by === 'sender' ? 'carrier' : 'sender') }}</strong> ·
+                  <span class="mono">last_proposed_by = {{ o.last_proposed_by }}</span>
+                  @if (o.expires_at) { · expire {{ o.expires_at | date: 'dd/MM HH:mm' }} }
+                </span>
+              </div>
+            }
+          </div>
+
+          <div class="card-section toolbar">
+            <button type="button" class="btn" disabled title="Module messagerie à venir">Voir la conversation</button>
+            @if (o.status === 'pending' || o.status === 'countered') {
+              <button type="button" class="btn btn--danger" [disabled]="busy()" (click)="cancel(o)">Annuler l'offre</button>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  } @else {
+    <div class="card">
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    </div>
+  }
+</div>

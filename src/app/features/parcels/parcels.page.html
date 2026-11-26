@@ -1,0 +1,103 @@
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1>Colis</h1>
+      <p>Suivi du cycle de vie, de la publication à la livraison</p>
+    </div>
+    <div class="toolbar">
+      <label class="search" style="flex: 0 1 280px">
+        <app-icon name="search" [size]="15" />
+        <input type="search" placeholder="Titre, ville ou expéditeur" [value]="search()" (input)="search.set(value($event))" aria-label="Rechercher un colis" />
+      </label>
+      <div class="seg" role="group" aria-label="Affichage">
+        <button type="button" [class.is-active]="mode() === 'board'" [attr.aria-pressed]="mode() === 'board'" (click)="mode.set('board')">Tableau</button>
+        <button type="button" [class.is-active]="mode() === 'list'" [attr.aria-pressed]="mode() === 'list'" (click)="mode.set('list')">Liste</button>
+      </div>
+    </div>
+  </div>
+
+  @if (view(); as v) {
+    @if (mode() === 'board') {
+      <div class="board">
+        @for (col of columns(); track col.status) {
+          <section class="board__col" [attr.aria-label]="col.label">
+            <header class="board__head">
+              <span class="dot" [class]="'dot dot--' + col.tone"></span>
+              <span class="grow">{{ col.label }}</span>
+              <span class="mono small muted" title="Total sur la plateforme">{{ col.total }}</span>
+            </header>
+            @for (p of col.cards; track p.id) {
+              <article class="parcel">
+                <span class="row" style="justify-content: space-between; align-items: flex-start">
+                  <strong>{{ p.title }}</strong>
+                  <span class="mono muted" style="font-size: 11px">{{ p.id | ref: 'PCL' }}</span>
+                </span>
+                <span class="parcel__route">{{ p.departure_city }} → {{ p.arrival_city }}</span>
+                <span class="row" style="gap: 6px; flex-wrap: wrap">
+                  <span class="badge-mini">{{ sizes[p.size] }}</span>
+                  <span class="badge-mini">{{ p.weight_kg }} kg</span>
+                  @for (f of p.flags; track f) {
+                    <span class="badge-mini badge-mini--amber">{{ flags[f] }}</span>
+                  }
+                </span>
+                <span class="parcel__foot">
+                  <a [routerLink]="['/users', p.sender.id]">{{ p.sender.name }}</a>
+                  <span class="mono">
+                    @if (p.agreed_price !== null) {
+                      {{ p.agreed_price | currency: 'EUR' }}
+                    } @else {
+                      ≤ {{ p.budget | currency: 'EUR' }}
+                    }
+                  </span>
+                </span>
+              </article>
+            } @empty {
+              <span class="muted small" style="padding: 8px 4px">Aucun colis</span>
+            }
+          </section>
+        }
+      </div>
+    } @else {
+      <section class="card">
+        @if (v.items.length) {
+          <div class="table-wrap">
+            <table class="table" style="min-width: 820px">
+              <thead>
+                <tr>
+                  <th>Colis</th>
+                  <th>Trajet</th>
+                  <th>Format</th>
+                  <th>Expéditeur</th>
+                  <th class="right">Budget</th>
+                  <th class="right">Prix convenu</th>
+                  <th>Avant le</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of v.items; track p.id) {
+                  <tr>
+                    <td><span class="cell-main"><span>{{ p.title }}</span><span class="cell-sub mono">{{ p.id | ref: 'PCL' }}</span></span></td>
+                    <td class="small">{{ p.departure_city }} → {{ p.arrival_city }}</td>
+                    <td class="small">{{ sizes[p.size] }} · {{ p.weight_kg }} kg</td>
+                    <td class="small"><a [routerLink]="['/users', p.sender.id]">{{ p.sender.name }}</a></td>
+                    <td class="mono small right">{{ p.budget | currency: 'EUR' }}</td>
+                    <td class="mono small right">{{ p.agreed_price !== null ? (p.agreed_price | currency: 'EUR') : '—' }}</td>
+                    <td class="mono small">{{ p.deliver_before | date: 'dd/MM' }}</td>
+                    <td><app-status domain="parcel" [code]="p.status" /></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <app-state [empty]="true" emptyText="Aucun colis ne correspond à cette recherche." />
+        }
+      </section>
+    }
+  } @else {
+    <div class="card">
+      <app-state [loading]="res.isLoading()" [error]="res.error()" (retry)="res.reload()" />
+    </div>
+  }
+</div>
